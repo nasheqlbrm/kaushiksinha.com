@@ -1286,7 +1286,7 @@ def pd_braking_chart(desired, df_heat_loss, df_pd, pd):
 
     pd_braking_chart
 
-    return
+    return (alt,)
 
 
 @app.cell(hide_code=True)
@@ -1414,6 +1414,154 @@ def integral_tuning_summary(K_i, K_i_lower, df_pid, df_pid_lower_K_i, pd):
        ]
     )
     peak_summary
+    return
+
+
+@app.cell(hide_code=True)
+def pid_lab_controls(mo):
+    K_p_lab = mo.ui.slider(
+        start=0.01,
+        stop=0.10,
+        step=0.005,
+        value=0.05,
+        show_value=True,
+        label='Kₚ',
+    )
+    K_i_lab = mo.ui.slider(
+        start=0.0,
+        stop=0.005,
+        step=0.0005,
+        value=0.0025,
+        show_value=True,
+        label='Kᵢ',
+    )
+    K_d_lab = mo.ui.slider(
+        start=0.0,
+        stop=0.20,
+        step=0.01,
+        value=0.10,
+        show_value=True,
+        label='Kᵈ',
+    )
+
+    pid_lab_controls = mo.vstack([
+        mo.md('**Predict first:** change one gain at a time and watch how the response changes.'),
+        mo.hstack([K_p_lab, K_i_lab, K_d_lab], justify='start', gap=1),
+    ])
+
+    pid_lab_controls
+
+    return K_d_lab, K_i_lab, K_p_lab
+
+
+@app.cell(hide_code=True)
+def df_pid_lab(
+    K_d_lab,
+    K_i_lab,
+    K_p_lab,
+    T_start,
+    alpha,
+    beta,
+    delta_t,
+    desired,
+    simulate_proportional_integral_derivative_anti_windup,
+    time_steps,
+):
+    df_pid_lab = simulate_proportional_integral_derivative_anti_windup(
+        initial_temp=T_start,
+        desired_temp=desired,
+        control_interval=delta_t,
+        max_heating_rate=alpha,
+        proportional_gain=K_p_lab.value,
+        heat_loss=beta,
+        integral_gain=K_i_lab.value,
+        cume_error=0.0,
+        derivative_gain=K_d_lab.value,
+        iterations=time_steps,
+    )
+    df_pid_lab
+
+    return (df_pid_lab,)
+
+
+@app.cell(hide_code=True)
+def pid_lab_metrics(desired, df_pid_lab):
+    peak_index = df_pid_lab['T_current'].idxmax()
+    pid_lab_metrics = {
+        'peak_temperature': float(df_pid_lab.loc[peak_index, 'T_current']),
+        'peak_time': int(df_pid_lab.loc[peak_index, 'i']),
+        'final_temperature': float(df_pid_lab['T_current'].iloc[-1]),
+        'final_error': float(desired - df_pid_lab['T_current'].iloc[-1]),
+    }
+    pid_lab_metrics
+
+    return (pid_lab_metrics,)
+
+
+@app.cell(hide_code=True)
+def pid_lab_summary(mo, pid_lab_metrics):
+    pid_lab_summary = mo.md(
+        f"""
+        **Peak:** {pid_lab_metrics['peak_temperature']:.2f}°C at minute {pid_lab_metrics['peak_time']}<br>
+        **Final:** {pid_lab_metrics['final_temperature']:.2f}°C<br>
+        **Final error:** {pid_lab_metrics['final_error']:.2f}°C
+        """
+    )
+    pid_lab_summary
+
+    return
+
+
+@app.cell(hide_code=True)
+def pid_lab_chart(alt, desired, df_pid_lab, pd):
+    lab_trajectory = (
+        alt.Chart(df_pid_lab)
+        .mark_line(color='#4C78A8', strokeWidth=3)
+        .encode(
+            x=alt.X('i:Q', title='Time (minutes)', scale=alt.Scale(domain=[0, 99])),
+            y=alt.Y('T_current:Q', title='Temperature (°C)'),
+            tooltip=[
+                alt.Tooltip('i:Q', title='Time (minutes)'),
+                alt.Tooltip('T_current:Q', title='Temperature (°C)', format='.2f'),
+                alt.Tooltip('u_limited:Q', title='Heater output', format='.2f'),
+            ],
+        )
+    )
+
+    lab_target = (
+        alt.Chart(pd.DataFrame({'target': [desired]}))
+        .mark_rule(color='#E45756', strokeDash=[6, 4], strokeWidth=2)
+        .encode(
+            y=alt.Y('target:Q', title='Temperature (°C)'),
+            tooltip=[alt.Tooltip('target:Q', title='Target (°C)', format='.2f')],
+        )
+    )
+
+    lab_peak = (
+        alt.Chart(df_pid_lab.loc[[df_pid_lab['T_current'].idxmax()]])
+        .mark_point(color='#F58518', filled=True, size=100)
+        .encode(
+            x='i:Q',
+            y='T_current:Q',
+            tooltip=[
+                alt.Tooltip('i:Q', title='Peak time (minutes)'),
+                alt.Tooltip('T_current:Q', title='Peak temperature (°C)', format='.2f'),
+            ],
+        )
+    )
+
+    pid_lab_chart = (
+        (lab_trajectory + lab_target + lab_peak)
+        .properties(
+            title='PID response under your chosen gains',
+            width=650,
+            height=360,
+        )
+        .interactive()
+    )
+
+    pid_lab_chart
+
     return
 
 

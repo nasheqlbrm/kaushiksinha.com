@@ -1,5 +1,11 @@
 # /// script
-# requires-python = ">=3.10,<3.15"
+# requires-python = ">=3.12,<3.15"
+# dependencies = [
+#     "marimo>=0.25.2",
+#     "marimo-studio",
+#     "matplotlib>=3.11.2",
+#     "pandas>=3.1.0",
+# ]
 #
 # [tool.marimo-studio]
 # default = "pid-story"
@@ -29,6 +35,9 @@
 # cell-43 = {ref = "cell:v1:8ef1d658f10e1259e4e460a80ce19e9311b384cd0d2ddbefdfbcfb32b195bdec:8ef1d658f10e1259e4e460a80ce19e9311b384cd0d2ddbefdfbcfb32b195bdec:0"}
 # cell-44 = {ref = "cell:v1:359089af48c5bc819600e3522dfc90545097450bc94c34ba5f28f12cdc5182e5:8ff977c0b9c74e25216fc8cbda4945f3f967fb5dba7ddebbfa06058adc71f0d9:0"}
 # cell-45 = {ref = "cell:v1:8a1abae2e1ac916bc6f383ca325d7488a4851a004dbed69622a0e3eaa5f12c62:8a1abae2e1ac916bc6f383ca325d7488a4851a004dbed69622a0e3eaa5f12c62:0"}
+#
+# [tool.uv.sources]
+# marimo-studio = { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl" }
 # ///
 
 import marimo

@@ -418,8 +418,8 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "marimo", specifier = ">=0.25.1" },
-    { name = "marimo-studio", url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.3.1.dev30-py3-none-any.whl" },
+    { name = "marimo", specifier = ">=0.25.2" },
+    { name = "marimo-studio", url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "pandas", specifier = ">=3.1.0" },
 ]
@@ -596,14 +596,14 @@ wheels = [
 
 [[package]]
 name = "marimo"
-version = "0.25.1"
+version = "0.25.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click", marker = "sys_platform != 'emscripten'" },
     { name = "docutils" },
     { name = "itsdangerous" },
     { name = "jedi" },
-    { name = "loro", marker = "sys_platform != 'android' and sys_platform != 'emscripten'" },
+    { name = "loro", marker = "python_full_version < '3.15' and sys_platform != 'android' and sys_platform != 'emscripten'" },
     { name = "markdown" },
     { name = "msgspec" },
     { name = "narwhals" },
@@ -613,20 +613,20 @@ dependencies = [
     { name = "pymdown-extensions" },
     { name = "python-multipart" },
     { name = "pyyaml" },
-    { name = "pyzmq", marker = "python_full_version < '3.15' and sys_platform != 'emscripten'" },
+    { name = "pyzmq", marker = "sys_platform != 'emscripten'" },
     { name = "starlette", marker = "sys_platform != 'emscripten'" },
     { name = "tomlkit" },
     { name = "uvicorn", marker = "sys_platform != 'emscripten'" },
     { name = "websockets", marker = "sys_platform != 'emscripten'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f8/7b/29895b0d747758da46a051f57c594634ab02f3993d5eab2f2e49ce4f144f/marimo-0.25.1.tar.gz", hash = "sha256:934db2ceb6c2b8c9ae3514a7a22e6b22ecf54fabea0b6138aed1980f8f1536ff", size = 50186739, upload-time = "2026-10-01T21:01:28.262Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5a/d6/f4aae3466a41d34952ac84a4b9bcd83744da592b496c98e34ccd2a0f20d9/marimo-0.25.2.tar.gz", hash = "sha256:3cfa38ac84c66625e1f7cb7dc81a41ebd592244000ffe37effb28a91765056b0", size = 38844392, upload-time = "2026-10-19T20:10:30.145Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/e6/695f462fd473981325146edde01c12390413ebaa33c1f0b49191d6b55f86/marimo-0.25.1-py3-none-any.whl", hash = "sha256:dec4a87bc5db16b85181ba4880e67bb55485912b7ef26748a0bbf052c59203fd", size = 50850300, upload-time = "2026-10-01T21:01:24.577Z" },
+    { url = "https://files.pythonhosted.org/packages/06/5c/c26a57aefe28fceab762ad104744c1af18a4b62809629897722c866bbd2f/marimo-0.25.2-py3-none-any.whl", hash = "sha256:7acb7a433755c6d965c03e07725477ab63804f6667ba9e37e4da582f358018c7", size = 39465510, upload-time = "2026-10-19T20:10:25.147Z" },
 ]
 
 [[package]]
 name = "marimo-export"
-version = "0.2.1"
+version = "0.2.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "agent-plugins" },
@@ -639,17 +639,18 @@ dependencies = [
     { name = "psutil", marker = "sys_platform != 'android' and sys_platform != 'emscripten'" },
     { name = "pydantic" },
     { name = "pyyaml" },
+    { name = "tomlkit" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0e/2d/7acf62cca3a109e4f20597662f73e52bae0b323954d9c4a6815f40df9cb6/marimo_export-0.2.1.tar.gz", hash = "sha256:8c85f62111fa1066072ce450a0a7533c8734f3bf43f0aac213d36449af69e618", size = 288337, upload-time = "2026-10-16T11:26:35.649Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1d/5a/9348500af87b7f892ae701a1c88de3cc912c5085e6fdb4827f96fce707eb/marimo_export-0.2.2.tar.gz", hash = "sha256:f9918e81bc43f8d9f42a237f21c21e8e42750b02c3fcebe2119c3f1688e4a523", size = 289085, upload-time = "2026-10-20T06:46:06.823Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/77/b0/a446dd1e3e40eecaf5e0f0615fbbd10b42b1cbd8bd3dfd2ddd1ace1824ba/marimo_export-0.2.1-py3-none-any.whl", hash = "sha256:0154c994d62e3d43eee544d9502ef5a773123b190665e1fc86fa617c3a4ac01d", size = 373634, upload-time = "2026-10-16T11:26:34.526Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/14/ea239b698b56774b3bc28f74e21f197a267cd932f0f01851b67a26e04bcc/marimo_export-0.2.2-py3-none-any.whl", hash = "sha256:05e9ae47b90f3597c947a701f0dbb6063d0483dcd83aba0c3dcd60bf516e4ab5", size = 374297, upload-time = "2026-10-20T06:46:04.971Z" },
 ]
 
 [[package]]
 name = "marimo-studio"
-version = "0.3.1.dev30"
-source = { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.3.1.dev30-py3-none-any.whl" }
+version = "0.4.3.dev2"
+source = { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl" }
 dependencies = [
     { name = "agent-plugins" },
     { name = "click" },
@@ -658,13 +659,14 @@ dependencies = [
     { name = "marimo-export" },
     { name = "markupsafe" },
     { name = "packaging" },
+    { name = "platformdirs" },
     { name = "tomlkit" },
     { name = "tree-sitter" },
     { name = "tree-sitter-javascript" },
     { name = "watchdog" },
 ]
 wheels = [
-    { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.3.1.dev30-py3-none-any.whl", hash = "sha256:d209d067de20e75f69368937eafd9b6935f436c5a52d2af6f89d17ea9daa1a4c" },
+    { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl", hash = "sha256:02b88a430e4edb1b7c24e5d53fb7ebe60abd390ac4c160882266fdd66ef08459" },
 ]
 
 [package.metadata]
@@ -673,12 +675,13 @@ requires-dist = [
     { name = "click", specifier = ">=8.2" },
     { name = "deno", marker = "extra == 'deno'", specifier = ">=2.9.5" },
     { name = "htpy", specifier = ">=26.5.1" },
-    { name = "marimo", specifier = "==0.25.1" },
-    { name = "marimo-export", specifier = ">=0.2.1" },
+    { name = "marimo", specifier = "==0.25.2" },
+    { name = "marimo-export", specifier = ">=0.2.2,<0.3" },
     { name = "marimo-lens", marker = "extra == 'lens'", specifier = ">=0.2.3" },
     { name = "marimo-studio", extras = ["deno", "lens"], marker = "extra == 'recommended'" },
     { name = "markupsafe", specifier = ">=3" },
     { name = "packaging", specifier = ">=25" },
+    { name = "platformdirs", specifier = ">=4" },
     { name = "tomli", marker = "python_full_version < '3.11'", specifier = ">=2" },
     { name = "tomlkit", specifier = ">=0.14" },
     { name = "tree-sitter", specifier = ">=0.25.2" },
@@ -1176,6 +1179,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/8e/ed/d504165ef79af6fafe25c76726cf30f544cc236002f7ed054f1d51adc4ff/pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:93ff9c9c3663ce23aaa5d0b6b6abac55359e2a0c06c7e30f3771829af816be63", size = 5464358, upload-time = "2026-10-16T22:18:02.779Z" },
     { url = "https://files.pythonhosted.org/packages/7b/fe/a10aba5503ca13e9e009b8bd0a1a4ce5584bdce246245fd6f3a83701369c/pillow-13.0.0-pp312-pypy312_pp80-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e65dd6e75de67b2362a4fa3e16aa627595f65054dc4ec73d64680c84d592fa61", size = 6043514, upload-time = "2026-10-16T22:18:04.538Z" },
     { url = "https://files.pythonhosted.org/packages/c0/37/66b12dc476041fe523bca29c9d58fbf1ea92a4eaf73acfb9e993948f1191/pillow-13.0.0-pp312-pypy312_pp80-win_amd64.whl", hash = "sha256:567f20f1c75897d7663830da6ea8af719e03d712b1d9ee7f813319f9ece42e5a", size = 7366030, upload-time = "2026-10-16T22:18:06.638Z" },
+]
+
+[[package]]
+name = "platformdirs"
+version = "4.14.10"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/d5/be/01f40680d6981259c43e296bcd52145da40fdeca1899878df8c744165430/platformdirs-4.14.10.tar.gz", hash = "sha256:4c3da89ceb5c706064290a7c1e38bda618f8efeeecb10b738312a35ed6d9e2f0", size = 88600, upload-time = "2026-12-09T02:06:06.528Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/30/d1/e53f93d1c9aa896c5ac3519fe96f159a04b7f2c141ffe44c5791014ea0ac/platformdirs-4.14.10-py3-none-any.whl", hash = "sha256:07e98f10d92bf06a67da3ed7c0ddaf972b44d2325294e42e63bf7ac56eb98207", size = 94491, upload-time = "2026-12-09T02:06:04.913Z" },
 ]
 
 [[package]]

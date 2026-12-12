@@ -1,6 +1,7 @@
 # /// script
 # requires-python = ">=3.12,<3.15"
 # dependencies = [
+#     "altair==6.4.0",
 #     "marimo>=0.25.2",
 #     "marimo-studio",
 #     "matplotlib>=3.11.2",
@@ -42,7 +43,7 @@
 
 import marimo
 
-__generated_with = "0.25.1"
+__generated_with = "0.25.2"
 app = marimo.App(width="medium")
 
 
@@ -63,7 +64,7 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(mo):
+def motivation(mo):
     mo.md(r"""
     # Motivation
 
@@ -81,7 +82,7 @@ def _(mo):
 
 
 @app.cell
-def assumptions(mo):
+def model_assumptions(mo):
     mo.md(r"""
     Assumptions:
     * Initial temperature: $-5^{\circ}$ C
@@ -179,7 +180,7 @@ def heater_plot_exploration(df):
 
 
 @app.cell
-def combined_figure(desired, df, plt):
+def p_no_loss_figure(desired, df, plt):
     fig, (temp_ax, heat_ax) = plt.subplots(
         nrows=1,
         ncols=2,
@@ -302,7 +303,7 @@ def _(
 
 
 @app.cell
-def _(desired, df, df_heat_loss, plt):
+def p_heat_loss_figure(desired, df, df_heat_loss, plt):
     _fig, (_temp_ax, _temp_heat_loss_ax) = plt.subplots(
         nrows=1,
         ncols=2,
@@ -433,7 +434,7 @@ def _(
 
 
 @app.cell
-def _(desired, df_heat_loss, df_proportional_integral, plt):
+def pi_windup_figure(desired, df_heat_loss, df_proportional_integral, plt):
     _fig, (_temp_heat_loss_ax, _temp_prop_integral_ax) = plt.subplots(
         nrows=1,
         ncols=2,
@@ -489,7 +490,7 @@ def _(desired, df_heat_loss, df_proportional_integral, plt):
 
 
 @app.cell
-def _(df_proportional_integral, plt):
+def windup_diagnostics_figure(df_proportional_integral, plt):
     _fig, _axes = plt.subplots(1,3,figsize=(14,4))
 
     df_proportional_integral.plot(
@@ -656,7 +657,7 @@ def _(
 
 
 @app.cell
-def _(
+def anti_windup_figure(
     desired,
     df_proportional_integral,
     df_proportional_integral_anti_windup,
@@ -717,7 +718,7 @@ def _(
 
 
 @app.cell
-def _(df_proportional_integral_anti_windup, plt):
+def anti_windup_diagnostics_figure(df_proportional_integral_anti_windup, plt):
     _fig, _axes = plt.subplots(1,3,figsize=(14,4))
 
     df_proportional_integral_anti_windup.plot(
@@ -919,7 +920,7 @@ def pid_contributions(K_d, K_i, K_p, df_pid):
 
 
 @app.cell
-def compare_piaw_pidaw_trajectories(
+def pid_vs_piaw_figure(
     desired,
     df_pid,
     df_proportional_integral_anti_windup,
@@ -981,7 +982,7 @@ def compare_piaw_pidaw_trajectories(
 
 
 @app.cell
-def _(df_pid_contributions, plt):
+def pid_contributions_figure(df_pid_contributions, plt):
     _fig, _axes = plt.subplots(
         1,
         3,
@@ -1143,7 +1144,7 @@ def _(mo):
 
 
 @app.cell
-def _(desired, df_heat_loss, df_pd, df_pid, plt):
+def pd_role_figure(desired, df_heat_loss, df_pd, df_pid, plt):
     _fig, _ax = plt.subplots(
        figsize=(7, 4),
        layout="constrained",
@@ -1187,6 +1188,104 @@ def _(desired, df_heat_loss, df_pd, df_pid, plt):
     _ax.grid(visible=True, alpha=0.3)
 
     _fig
+    return
+
+
+@app.cell(hide_code=True)
+def pd_braking_chart(desired, df_heat_loss, df_pd, pd):
+    import altair as alt
+
+    pd_braking_data = pd.concat(
+        [
+            df_heat_loss[['i', 'T_current']].assign(controller='P-only'),
+            df_pd[['i', 'T_current']].assign(controller='P+D'),
+        ],
+        ignore_index=True,
+    )
+    pd_braking_data['label'] = (
+        pd_braking_data['controller']
+        + ' · '
+        + pd_braking_data['T_current'].map(lambda value: f'{value:.1f}°C')
+    )
+
+    controller_colors = alt.Scale(
+        domain=['P-only', 'P+D'],
+        range=['#4C78A8', '#F58518'],
+    )
+
+    trajectory = (
+        alt.Chart(pd_braking_data)
+        .mark_line(strokeWidth=3)
+        .encode(
+            x=alt.X('i:Q', title='Time (minutes)', scale=alt.Scale(domain=[0, 99])),
+            y=alt.Y(
+                'T_current:Q',
+                title='Temperature (°C)',
+                scale=alt.Scale(domain=[-5, 16]),
+            ),
+            color=alt.Color(
+                'controller:N',
+                title='Controller',
+                scale=controller_colors,
+            ),
+            tooltip=[
+                alt.Tooltip('controller:N', title='Controller'),
+                alt.Tooltip('i:Q', title='Time (minutes)'),
+                alt.Tooltip('T_current:Q', title='Temperature (°C)', format='.2f'),
+            ],
+        )
+    )
+
+    endpoints = (
+        pd_braking_data
+        .sort_values('i')
+        .groupby('controller', as_index=False)
+        .tail(1)
+    )
+
+    endpoint_labels = alt.layer(
+        alt.Chart(endpoints.query("controller == 'P-only'"))
+        .mark_text(align='left', dx=7, dy=-11, fontSize=13)
+        .encode(
+            x='i:Q',
+            y='T_current:Q',
+            text='label:N',
+            color=alt.Color('controller:N', scale=controller_colors, legend=None),
+        ),
+        alt.Chart(endpoints.query("controller == 'P+D'"))
+        .mark_text(align='left', dx=7, dy=11, fontSize=13)
+        .encode(
+            x='i:Q',
+            y='T_current:Q',
+            text='label:N',
+            color=alt.Color('controller:N', scale=controller_colors, legend=None),
+        ),
+    )
+
+    target = (
+        alt.Chart(pd.DataFrame({'target': [desired]}))
+        .mark_rule(color='#E45756', strokeDash=[6, 4], strokeWidth=2)
+        .encode(
+            y=alt.Y('target:Q', title='Temperature (°C)'),
+            tooltip=[alt.Tooltip('target:Q', title='Target (°C)', format='.2f')],
+        )
+    )
+
+    pd_braking_chart = (
+        (trajectory + endpoint_labels + target)
+        .properties(
+            title=alt.TitleParams(
+                text='Derivative changes the path, not the final error',
+                subtitle='Prediction: which controller should lag? P+D slows the approach, but neither reaches the target.',
+            ),
+            width=650,
+            height=360,
+        )
+        .interactive()
+    )
+
+    pd_braking_chart
+
     return
 
 
@@ -1239,7 +1338,14 @@ def _(
 
 
 @app.cell
-def _(K_i, K_i_lower, desired, df_pid, df_pid_lower_K_i, plt):
+def integral_tuning_figure(
+    K_i,
+    K_i_lower,
+    desired,
+    df_pid,
+    df_pid_lower_K_i,
+    plt,
+):
     _fig, _ax = plt.subplots(
        figsize=(7, 4),
        layout="constrained",
@@ -1288,7 +1394,7 @@ def _(mo):
 
 
 @app.cell
-def _(K_i, K_i_lower, df_pid, df_pid_lower_K_i, pd):
+def integral_tuning_summary(K_i, K_i_lower, df_pid, df_pid_lower_K_i, pd):
     peak_summary = pd.DataFrame(
        [
            {

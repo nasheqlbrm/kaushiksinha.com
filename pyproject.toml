@@ -3,6 +3,7 @@ name = "kaushiksinha-com"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "altair==6.4.0",
     "marimo>=0.25.2",
     "marimo-studio",
     "matplotlib>=3.11.2",

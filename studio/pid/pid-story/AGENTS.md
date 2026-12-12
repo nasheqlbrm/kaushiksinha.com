@@ -21,13 +21,15 @@ Keep the conceptual narrative primary. Full Python implementation belongs in the
 marimo notebook and should be collapsed or linked rather than reproduced in the
 main article.
 
-Use Altair for publication-facing interactive charts after one representative
-prototype is approved. Retain Matplotlib for notebook exploration. `wigglystuff`
-may be investigated for a focused enhancement, but the view must not depend on it.
+Use Matplotlib for publication-facing charts. The interactive tuning laboratory
+uses `wigglystuff.HoverSlider` through marimo's `anywidget` wrapper; do not add a
+second charting framework or animation system without a deliberate design review.
 
-The final laboratory should use bounded controls for `K_p`, `K_i`, and `K_d`.
-Prompt readers to predict the effect and change one gain at a time. The chart and
-summary metrics must update from the same notebook computation.
+The final laboratory uses bounded `HoverSlider` controls for `K_p`, `K_i`, and
+`K_d`. Hovering previews a gain and clicking commits it. Show committed and
+preview trajectories together, and prompt readers to change one gain at a time.
+The temperature response and the four diagnostics—error, cumulative error, error
+rate, and heater output—must update from the same notebook computation.
 
 This view is nested inside the website's Quarto project, so its local
 `_quarto.yml` establishes an independent project required by Studio's build.
@@ -93,8 +95,13 @@ rebuilds the view, except `AGENTS.md`, `DESIGN.md`, hidden entries such as
 
 - The article uses Quarto prose for the question → prediction → experiment → observation → lesson sequence.
 - Publication charts are projected by stable output names; exploratory Matplotlib cells remain notebook-only.
-- The laboratory projects `pid_lab_controls`, `pid_lab_chart`, and `pid_lab_summary` together.
+- The laboratory projects `pid_lab_controls` and `pid_lab_chart`.
+- The laboratory uses a fixed 200-minute horizon and fixed temperature limits of
+  −5°C to 30°C.
 - The laboratory explicitly asks readers to change one gain at a time.
+- The public Studio view is exported with the WASM runtime through the repository
+  manifest at `studio/deploy.toml`; do not add a PID-specific export command to
+  the deployment workflow.
 - Implementation details stay in the notebook and are linked from a collapsed section rather than duplicated here.
 
 Studio wraps the page body in `#app-shell`. Leave that ID to Studio.

@@ -36,9 +36,6 @@
 # cell-42 = {ref = "cell:v1:00a822f2fd0f38b8130dc15e865dda40c686008765f7697ec9434cc6f622c897:00a822f2fd0f38b8130dc15e865dda40c686008765f7697ec9434cc6f622c897:0"}
 # cell-43 = {ref = "cell:v1:6b2ca837829460f4b7fb89f62936eb5c78b54889c24f5a5f87f86f6c09b671b9:6b2ca837829460f4b7fb89f62936eb5c78b54889c24f5a5f87f86f6c09b671b9:0"}
 # cell-44 = {ref = "cell:v1:359089af48c5bc819600e3522dfc90545097450bc94c34ba5f28f12cdc5182e5:8ff977c0b9c74e25216fc8cbda4945f3f967fb5dba7ddebbfa06058adc71f0d9:0"}
-#
-# [tool.uv.sources]
-# marimo-studio = { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl" }
 # ///
 
 import marimo

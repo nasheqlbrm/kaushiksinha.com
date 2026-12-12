@@ -1,0 +1,7 @@
+schema = 1
+
+[[views]]
+name = "pid-story"
+target = "pid.py"
+runtime = "wasm"
+output = "posts/2026-12-12-pid-control"

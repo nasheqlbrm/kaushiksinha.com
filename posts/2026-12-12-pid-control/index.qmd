@@ -1,0 +1,397 @@
+---
+title: "PID control: learning by heating a room"
+subtitle: "A concept-first journey from proportional control to a bounded tuning laboratory"
+author: "Kaushik Sinha"
+date: 2026-12-12
+categories: [control, pid, marimo]
+draft: false
+format:
+  html:
+    toc: true
+    toc-location: right
+    toc-depth: 2
+    number-sections: false
+    css: styles.css
+---
+
+# Why feedback?
+
+A heater can make a cold room warmer, but a fixed heater setting cannot know
+when the room is close to the target. Feedback closes that loop: measure the
+current temperature, compare it with the target, and use the error to decide
+what to do next.
+
+The question for this notebook is deliberately small:
+
+> How do the three letters in PID control change the way a simple heated room
+> responds?
+
+I will add one idea at a time, make a prediction, run the experiment, and keep
+the surprises visible.
+
+## The simplified room
+
+The model is intentionally not a production thermal model. It is a small
+laboratory for building intuition:
+
+- the room starts at **−5°C** and the target is **15°C**;
+- the controller acts once per minute;
+- later experiments move to a lossy setting where the room loses heat at a constant rate of **0.33°C per minute**, representing effects such as heat escaping through glass windows.
+
+::: {.callout-note title="What happens once each minute?"}
+At each one-minute control step:
+
+1. Measure the room temperature and compute the error from the target.
+2. Convert that error into a heater command.
+3. Limit the command to **0–100%**.
+4. Update the room temperature using the heater effect and any heat loss.
+
+Under our linear assumption, **100% power adds 1.33°C** in one minute. In the
+lossy setting, the net change at full power is **+1.33 − 0.33 = +1.00°C**.
+:::
+
+::: {.callout-note title="The controller's three questions"}
+**P** asks: *How far away am I now?*<br>
+**I** asks: *How long have I been wrong?*<br>
+**D** asks: *How quickly is the error changing?*
+:::
+
+# P: respond to the present error
+
+## No heat loss
+
+**Question.** If the heater output is proportional to the current error, what
+will happen in a room with no heat loss?
+
+::: {.callout-note title="Start with a simple rule"}
+Suppose that for every degree the room is below the desired temperature, we
+increase the heater command by **5 percentage points**. The farther below the
+target the room is, the stronger the command; as the gap shrinks, the command
+shrinks too.
+
+In notation:
+
+`u_raw = K_p × e`
+
+where `e` is the temperature error and `K_p = 0.05` is the proportional gain.
+At the start, the gap is 20°C, so the raw command is
+`0.05 × 20 = 100%` and the heater is capped there. If the gap were 25°C, the
+raw command would be 125%, so the controller would clip it to the heater's
+maximum of 100%. If the room rises above the target, the error becomes
+negative, so the raw command is negative and is clipped to 0% because the
+heater cannot provide negative heat. Later, with a 10°C gap, the command is
+50%.
+:::
+
+::: {.callout-tip title="Prediction"}
+The room should warm quickly at first, then approach the target more slowly as
+the error shrinks.
+:::
+
+The corresponding response plot is available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+
+::: {.callout-note title="Observation"}
+Proportional control naturally backs off as the room approaches the target. It
+is simple and responsive, but it only sees the error that exists right now.
+:::
+
+::: {.callout-important title="Lesson"}
+P control is a useful starting point because it turns error into action. It does
+not yet tell us what to do about a persistent disturbance.
+:::
+
+::: {.callout-note title="Explore the runnable notebook"}
+The complete proportional-control experiment, including its assumptions and
+simulation loop, is available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py)
+and in [`pid.py` on GitHub](https://github.com/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+:::
+
+## Add heat loss
+
+**Question.** What changes when the room continuously loses heat?
+
+::: {.callout-tip title="Prediction"}
+The room may stop below the target. Some heater power must be spent merely
+replacing the lost heat, leaving less available to close the remaining gap.
+:::
+
+The corresponding heat-loss plot is available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+::: {.callout-note title="The balance point"}
+At steady state, the heater must replace exactly the heat the room loses. Let
+`u` be the heater command as a fraction from 0 to 1. Since full power adds
+1.33°C per minute, a command of `u` adds `1.33 × u` degrees per minute.
+
+To balance the 0.33°C per minute heat loss:
+
+```text
+1.33 × u = 0.33
+u = 0.33 / 1.33 = 0.248 = 24.8%
+```
+
+Now ask: **what temperature error would produce a 24.8% heater command?**
+The proportional rule is `u = K_p × e`, where `e` is the remaining temperature
+error. With `K_p = 0.05`, solve:
+
+```text
+0.05 × e = 0.248
+e = 4.96°C
+```
+
+So the room settles near `15 − 4.96 = 10.04°C`, below the target.
+:::
+
+::: {.callout-note title="Observation"}
+The P-only controller settles around **10°C**, below the 15°C target. That is
+not a coding failure: the remaining error is what produces the heater output
+needed to offset the heat loss.
+:::
+
+::: {.callout-important title="Lesson"}
+P control reacts to present error, but a constant disturbance creates a
+steady-state error.
+:::
+
+# I: respond to accumulated error
+
+## Add the integral term
+
+**Question.** What if, every minute, the controller adds the current error to
+a running counter? If the room is 5°C below the target, add 5 to the counter;
+at the next minute, add the new temperature gap. What might that memory do?
+
+The counter is the accumulated error. The controller can multiply it by an
+integral gain and add that contribution to the heater command, so a small gap
+that persists over many minutes gradually matters more.
+
+::: {.callout-tip title="Prediction"}
+The integral term should keep increasing the heater command while the room is
+below target, eventually removing the persistent gap. It may also accumulate error even when the heater command is pegged at 0% or 100% (fully saturated).
+:::
+
+The windup response and diagnostics are available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+::: {.callout-note title="Observation"}
+The integral term removes the steady-state error, but the accumulated error can
+continue pushing after the room has already gained enough heat. The resulting
+overshoot is **integral windup**.
+:::
+
+::: {.callout-important title="Lesson"}
+Memory solves one problem and creates another. An integral term needs a rule for
+what to do while the actuator is already at its limit.
+:::
+
+## Anti-windup
+
+**We can see the problem.** In the diagnostic plots above, the raw controller
+output rises above 100%, but the heater output is clipped at 100%. The extra
+request cannot affect the heater, yet the cumulative error continues to grow.
+
+When the room eventually passes the target, that stored integral memory is still
+pushing the controller upward. This produces the overshoot we call **integral
+windup**.
+
+**Question.** What if we stopped accumulating integral error whenever the heater
+was saturated and the requested correction pointed further into saturation?
+
+::: {.callout-tip title="Prediction"}
+The controller should reach the target with less overshoot while retaining the
+integral term's ability to remove steady-state error.
+:::
+
+The anti-windup response and diagnostics are available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+::: {.callout-note title="Observation"}
+Anti-windup improves the transient response by preventing the integral memory
+from becoming an additional source of excess heat.
+:::
+
+::: {.callout-important title="Lesson"}
+Controller logic matters as much as the three gain values. Saturation is part of
+the system, not an implementation detail to ignore.
+:::
+
+<details class="implementation-peek">
+<summary>Peek under the hood: anti-windup</summary>
+
+The controller first computes a tentative integral update. It rejects that
+update when the tentative output would saturate in the same direction as the
+current error.
+
+```python
+cume_error_update = e * control_interval
+
+if u_raw_next >= 1 and e_next >= 0:
+    cume_error_update = 0
+elif u_raw_next <= 0 and e_next <= 0:
+    cume_error_update = 0
+else:
+    cume_error += cume_error_update
+```
+
+</details>
+
+# D: respond to changing error
+
+## Add derivative action
+
+The P+I controller eventually reaches the target, but it carries momentum: by
+the time the temperature gets close, the room is still warming quickly, so it
+overshoots.
+
+**Question.** Suppose we also track how quickly the temperature error is
+shrinking. If the room is approaching the target rapidly, can the controller
+start easing off before the target is crossed?
+
+Because the error is `target − current temperature`, a warming room makes the
+error shrink. The derivative term detects that change and applies a braking
+contribution. It does not remember past error, so it cannot remove the
+steady-state gap caused by heat loss.
+
+::: {.callout-tip title="Prediction"}
+Derivative action should act like a brake: it should change the path into the
+target, but it cannot remove the steady-state error caused by heat loss.
+:::
+
+The braking comparison is available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+::: {.callout-note title="Observation"}
+The P+D curves end at the same practical steady-state level near 10°C. The
+P+D response lags slightly because the derivative term resists rapid change,
+but there is still no accumulated correction to close the final gap.
+:::
+
+::: {.callout-important title="Lesson"}
+D changes the transient path. It is not a replacement for I when a persistent
+disturbance must be cancelled.
+:::
+
+## Combine the terms
+
+The three terms now have distinct jobs:
+
+- **P** responds to the present error;
+- **I** responds to accumulated error and can remove steady-state error;
+- **D** responds to changing error and can moderate the transient.
+
+The P, I, and D role comparisons are available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+The controller constructs its **raw heater command** by adding three terms:
+
+```text
+raw command = P contribution + I contribution + D contribution
+```
+
+The panels in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py)
+show each addend in **percentage points of the raw command**:
+
+- `P = 100 × Kₚ × error`
+- `I = 100 × Kᵢ × accumulated error`
+- `D = 100 × K_d × rate of change of error`
+
+These are not percentages of the final command. The sum is the raw request;
+only afterward is it clipped to the heater's allowed range of 0–100%.
+
+::: {.callout-note title="Observation"}
+Adding a term does not automatically produce a better response. The terms
+interact, and the actuator limit remains part of the experiment.
+:::
+
+::: {.callout-important title="Lesson"}
+PID is a division of labor, not three independent magic fixes.
+:::
+
+# Tune deliberately
+
+## Lower the integral gain
+
+**Question.** What happens if we keep P and D fixed but reduce I?
+
+::: {.callout-tip title="Prediction"}
+A smaller integral gain should correct the remaining error more slowly, while
+reducing the tendency to overshoot.
+:::
+
+The integral-gain comparison is available in the [interactive Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+
+::: {.callout-note title="Observation"}
+The lower integral gain peaks at a lower temperature and finishes closer to the
+target after 100 minutes. The improvement is a tradeoff: correction is slower.
+:::
+
+::: {.callout-important title="Lesson"}
+Tuning is about choosing a useful compromise for the time horizon and behavior
+we care about.
+:::
+
+# Interactive tuning laboratory
+
+The notebook now exposes the three gains as bounded controls. Before moving a
+slider, predict what that one change should do. **Change one gain at a time.**
+That keeps cause and effect visible.
+
+::: {.callout-tip title="Prediction first"}
+Start from the defaults, write down what you expect to change, then move only
+one slider and inspect both the trajectory and the metrics.
+:::
+
+<details class="implementation-peek">
+<summary>Peek under the hood: the laboratory wiring</summary>
+
+The controls feed the same anti-windup simulation used throughout the story.
+The chart keeps two trajectories: the committed gains and the proposed gains
+under the pointer. The lower rows show four diagnostics in order: error,
+cumulative error, error rate, and heater output.
+
+```python
+def control_value(control, key):
+    state = control.value
+    return state.get(key, state.get('value'))
+
+df_pid_lab_committed = simulate_proportional_integral_derivative_anti_windup(
+    proportional_gain=control_value(K_p_lab, 'value'),
+    integral_gain=control_value(K_i_lab, 'value'),
+    derivative_gain=control_value(K_d_lab, 'value'),
+    # existing plant parameters supply the remaining arguments
+)
+df_pid_lab = simulate_proportional_integral_derivative_anti_windup(
+    proportional_gain=control_value(K_p_lab, 'hover_value'),
+    integral_gain=control_value(K_i_lab, 'hover_value'),
+    derivative_gain=control_value(K_d_lab, 'hover_value'),
+    # existing plant parameters supply the remaining arguments
+)
+```
+
+</details>
+
+The interactive tuning controls and diagnostic plots are available in the [Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
+
+Start with the gains from the lower-integral-gain experiment above. Hover over
+a slider to preview a change, then click to commit it. The solid line shows the
+committed response; the dashed line shows the preview.
+
+<details>
+<summary>Implementation notes</summary>
+
+The complete simulation, controller steps, validation assertions, and
+publication cells live in the marimo notebook. You can [open the notebook in
+Molab](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py)
+to run an interactive hosted copy, or [view `pid.py` on GitHub](https://github.com/nasheqlbrm/kaushiksinha.com/blob/main/pid.py)
+when you want the source. The Quarto page is intentionally a reading layer over
+those computations rather than a second implementation.
+</details>
+
+# What to remember
+
+1. **P** is immediate: it reacts to the error that exists now.
+2. **I** is persistent: it remembers error and can remove steady-state error,
+   but it must be managed around actuator saturation.
+3. **D** is anticipatory: it responds to changing error and can reshape the
+   transient, but it does not cancel a constant disturbance by itself.
+4. The gains interact, so tuning is a deliberate tradeoff rather than a search
+   for three universally correct numbers.
+5. A small, inspectable model is useful precisely because it lets us see which
+   assumption produced which behavior.

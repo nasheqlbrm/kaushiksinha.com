@@ -89,6 +89,14 @@ stylesheets to this project. Every file here is a build input, so a change
 rebuilds the view, except `AGENTS.md`, `DESIGN.md`, hidden entries such as
 `.gitignore`, and Quarto's output in `_site/`, `_freeze/`, and `index_files/`.
 
+## Authored view decisions
+
+- The article uses Quarto prose for the question → prediction → experiment → observation → lesson sequence.
+- Publication charts are projected by stable output names; exploratory Matplotlib cells remain notebook-only.
+- The laboratory projects `pid_lab_controls`, `pid_lab_chart`, and `pid_lab_summary` together.
+- The laboratory explicitly asks readers to change one gain at a time.
+- Implementation details stay in the notebook and are linked from a collapsed section rather than duplicated here.
+
 Studio wraps the page body in `#app-shell`. Leave that ID to Studio.
 
 ## Maintain project ignore rules

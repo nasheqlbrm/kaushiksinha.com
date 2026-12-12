@@ -3,11 +3,12 @@ name = "kaushiksinha-com"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "altair==6.4.0",
     "marimo>=0.25.2",
     "marimo-studio",
     "matplotlib>=3.11.2",
+    "numpy==2.5.5",
     "pandas>=3.1.0",
+    "wigglystuff==0.6.3",
 ]
 
 [tool.uv.sources]

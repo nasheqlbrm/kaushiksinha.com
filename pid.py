@@ -1,11 +1,12 @@
 # /// script
 # requires-python = ">=3.12,<3.15"
 # dependencies = [
-#     "altair==6.4.0",
 #     "marimo>=0.25.2",
 #     "marimo-studio",
 #     "matplotlib>=3.11.2",
+#     "numpy==2.5.5",
 #     "pandas>=3.1.0",
+#     "wigglystuff==0.6.3",
 # ]
 #
 # [tool.marimo-studio]
@@ -16,26 +17,25 @@
 # cell-4 = {ref = "cell:v1:722ea5da7749aed0bf48177144b5979c3bb0350953dde165a30074ab52bdd57f:b7d3be5a5f4fc449a3b6335f94bdf7bbded860d838c01d6d32e5e50f2fb81e5c:0"}
 # cell-12 = {ref = "cell:v1:e19c62e8c096b8432afa6f9cce53fa8ba1ec73cfabd4102e2c3b18c788531415:f20ea847aa376e0ea99e4ba7444d71506c2ec3002c1a12e90d2f8b43e98c502b:0"}
 # cell-15 = {ref = "cell:v1:c693bf9ee311500501c33c5ae42070e46ba7f4b3bd1d9b745bce17eae13c87f5:c693bf9ee311500501c33c5ae42070e46ba7f4b3bd1d9b745bce17eae13c87f5:0"}
-# cell-16 = {ref = "cell:v1:bf7dbf0bfacfb59480a44d8594a03e11f4a617dbf941ecd4dd5704c08a47066d:bf7dbf0bfacfb59480a44d8594a03e11f4a617dbf941ecd4dd5704c08a47066d:0"}
+# cell-16 = {ref = "cell:v1:3161b78cdb67e50dec6b8c633387c7fc1760c52c2f7c629daadb860e5d95cc29:3161b78cdb67e50dec6b8c633387c7fc1760c52c2f7c629daadb860e5d95cc29:0"}
 # cell-17 = {ref = "cell:v1:47b970b16c24e9d312cd278f05067dfbf638c4def9dd5687da05ffa3c2540521:15702a94224549aba2823068c770fe4150d972fa0301896a9c2e4e25654394f0:0"}
 # cell-20 = {ref = "cell:v1:dc6900bcd5fcb7c80febf59519b562833566ea29db94ade25f83c794bd5bfc2b:dc6900bcd5fcb7c80febf59519b562833566ea29db94ade25f83c794bd5bfc2b:0"}
-# cell-21 = {ref = "cell:v1:002371a914820d338b0f26148a6ce32316326fbe2e29c65dc45051d4f1814275:002371a914820d338b0f26148a6ce32316326fbe2e29c65dc45051d4f1814275:0"}
-# cell-22 = {ref = "cell:v1:9adf90c39f3d98c7a6fcc52c792881e6560dbc18d0984e0164d388c254109ce2:9adf90c39f3d98c7a6fcc52c792881e6560dbc18d0984e0164d388c254109ce2:0"}
+# cell-21 = {ref = "cell:v1:03d6d5b7d4b33a008b58d8103b674d7547e105621bf4dd00f297264ada183a3d:03d6d5b7d4b33a008b58d8103b674d7547e105621bf4dd00f297264ada183a3d:0"}
+# cell-22 = {ref = "cell:v1:a0d70a23ef80a06ccdb59ff83b8645996da74a49c9c3eff0937528a4c5cb1b09:a0d70a23ef80a06ccdb59ff83b8645996da74a49c9c3eff0937528a4c5cb1b09:0"}
 # cell-23 = {ref = "cell:v1:5386242998cbb77d0a6f6846091d1eaa1c80a0dfc415957ffa391a5734555cef:cbf6c632ddb19c43026a538fea993c2fd7765e9c5cf1f06693e6a865a74dbfb0:0"}
 # cell-25 = {ref = "cell:v1:b7ffaf6b498a2e6a5a79e97171c23a0fdb0967058a47bb789d13c5c1352b7251:b7ffaf6b498a2e6a5a79e97171c23a0fdb0967058a47bb789d13c5c1352b7251:0"}
-# cell-26 = {ref = "cell:v1:e21ac0879b665aa0585023ac4e32e4ddd6f096f9bcd901e9fdaba9353ca80287:e21ac0879b665aa0585023ac4e32e4ddd6f096f9bcd901e9fdaba9353ca80287:0"}
-# cell-27 = {ref = "cell:v1:dc31100322a36578c64a339109cbe6d356a72c8f93cdea64e4149cbc331ed617:dc31100322a36578c64a339109cbe6d356a72c8f93cdea64e4149cbc331ed617:0"}
-# cell-34 = {ref = "cell:v1:0c22986d03633ce65f58ba3b5b04652d04dce16bb1a80bb4ba0734f5089fcb90:0c22986d03633ce65f58ba3b5b04652d04dce16bb1a80bb4ba0734f5089fcb90:0"}
+# cell-26 = {ref = "cell:v1:c72d70904d048b72e82dea540eed79f4a80be10d32e208b93c74e25ac3674839:c72d70904d048b72e82dea540eed79f4a80be10d32e208b93c74e25ac3674839:0"}
+# cell-27 = {ref = "cell:v1:ec0a60c9ba8cba1401d8ef0609c7d39778c283ca1dfe77b0d0b9faf605f21b9d:ec0a60c9ba8cba1401d8ef0609c7d39778c283ca1dfe77b0d0b9faf605f21b9d:0"}
+# cell-34 = {ref = "cell:v1:eaad86df51386a728be8fc6c5598c03a07509e6cb7f27e59733fd82a6fcb35b0:eaad86df51386a728be8fc6c5598c03a07509e6cb7f27e59733fd82a6fcb35b0:0"}
 # cell-35 = {ref = "cell:v1:d6d64cfbea6b255759c04e538fcc22d0161c95c935df890a03575cb4bc1b2db1:230323bb356b364f50503451cca679bc04cf5e16b6798bc13e9abf21309e61c7:0"}
 # cell-36 = {ref = "cell:v1:a6b6edde41c769cc3815d53bb13022f7ba5a2010ed1e06ae24ebddf1cb18ddfb:a6b6edde41c769cc3815d53bb13022f7ba5a2010ed1e06ae24ebddf1cb18ddfb:0"}
-# cell-37 = {ref = "cell:v1:99595fbfa850069e421d2dfafc9a2b33461ade6492d0e4b3ea55ae77bca9ac36:99595fbfa850069e421d2dfafc9a2b33461ade6492d0e4b3ea55ae77bca9ac36:0"}
+# cell-37 = {ref = "cell:v1:ceec32e8eaeabb3bcd8415138ce71aca4da935128d05267958fecdea190be6cb:ceec32e8eaeabb3bcd8415138ce71aca4da935128d05267958fecdea190be6cb:0"}
 # cell-38 = {ref = "cell:v1:f7018ea24731b7289dd9d7478b3d2182d199dbd688770fa265f8d29ea8f900d9:b9372a2e1dc49fbdec7db78773f2977dd3a681b83636e1b4e2cfdb3cde7a6dcd:0"}
 # cell-39 = {ref = "cell:v1:63ad171dc36c612ec2778d9ac6bd15969f3a96812fba850a4e91b8b4abe864c7:63ad171dc36c612ec2778d9ac6bd15969f3a96812fba850a4e91b8b4abe864c7:0"}
 # cell-40 = {ref = "cell:v1:5779dfa64b8d178151a164a2b9246c7eb4ad71900ad6a2cc1ef639083f83af26:d2524c4d8d07d206b7af6c203f2c352d2f1b2bc4107bf1b05f82fba1a5c38e0c:0"}
 # cell-42 = {ref = "cell:v1:00a822f2fd0f38b8130dc15e865dda40c686008765f7697ec9434cc6f622c897:00a822f2fd0f38b8130dc15e865dda40c686008765f7697ec9434cc6f622c897:0"}
-# cell-43 = {ref = "cell:v1:8ef1d658f10e1259e4e460a80ce19e9311b384cd0d2ddbefdfbcfb32b195bdec:8ef1d658f10e1259e4e460a80ce19e9311b384cd0d2ddbefdfbcfb32b195bdec:0"}
+# cell-43 = {ref = "cell:v1:6b2ca837829460f4b7fb89f62936eb5c78b54889c24f5a5f87f86f6c09b671b9:6b2ca837829460f4b7fb89f62936eb5c78b54889c24f5a5f87f86f6c09b671b9:0"}
 # cell-44 = {ref = "cell:v1:359089af48c5bc819600e3522dfc90545097450bc94c34ba5f28f12cdc5182e5:8ff977c0b9c74e25216fc8cbda4945f3f967fb5dba7ddebbfa06058adc71f0d9:0"}
-# cell-45 = {ref = "cell:v1:8a1abae2e1ac916bc6f383ca325d7488a4851a004dbed69622a0e3eaa5f12c62:8a1abae2e1ac916bc6f383ca325d7488a4851a004dbed69622a0e3eaa5f12c62:0"}
 #
 # [tool.uv.sources]
 # marimo-studio = { url = "https://github.com/marimo-team/marimo-studio/releases/download/preview/marimo_studio-0.4.3.dev2-py3-none-any.whl" }
@@ -134,6 +134,7 @@ def dataframe(its, pd):
         .assign(u_percent = lambda df_: df_.u_limited * 100)
          )
     df
+
     return (df,)
 
 
@@ -149,8 +150,9 @@ def temperature_plot_exploration(desired, df):
 
     _ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _ax.legend()
@@ -207,8 +209,9 @@ def p_no_loss_figure(desired, df, plt):
 
     temp_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     temp_ax.legend()
@@ -323,15 +326,16 @@ def p_heat_loss_figure(desired, df, df_heat_loss, plt):
     )
 
     _temp_ax.set(
-        title = "Room temperature over time",
+        title = "Room temperature over time\n(without heat loss)",
         xlabel= "Time (minutes)",
         ylabel= r"Temperature ($\circ$C)",
     )
 
     _temp_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_ax.legend()
@@ -339,15 +343,16 @@ def p_heat_loss_figure(desired, df, df_heat_loss, plt):
     _temp_ax.grid(visible=True, alpha=0.3)
 
     _temp_heat_loss_ax.set(
-        title = "Room temperature over time (with heat loss)",
+        title = "Room temperature over time\n(with heat loss)",
         xlabel= "Time (minutes)",
         ylabel= r"Temperature ($\circ$C)",
     )
 
     _temp_heat_loss_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_heat_loss_ax.legend()
@@ -434,115 +439,94 @@ def _(
 
 
 @app.cell
-def pi_windup_figure(desired, df_heat_loss, df_proportional_integral, plt):
-    _fig, (_temp_heat_loss_ax, _temp_prop_integral_ax) = plt.subplots(
-        nrows=1,
-        ncols=2,
-        figsize=(12,4)
-    )
+def pi_windup_figure(desired, df_proportional_integral, plt):
+    _fig, _axes = plt.subplots(1, 2, figsize=(11, 3))
 
-    df_heat_loss.plot(
-       "i",
-       "T_current",
-       ax=_temp_heat_loss_ax,
-    )
-
-    _temp_heat_loss_ax.set(
-        title = "Room temperature over time (with heat loss)",
-        xlabel= "Time (minutes)",
-        ylabel= r"Temperature ($\circ$C)",
-    )
-
-    _temp_heat_loss_ax.axhline(
-        desired, 
-        color="red",
-        linestyle="--",
-        label="Desired temperature",
-    )
-    _temp_heat_loss_ax.legend()
-
-    _temp_heat_loss_ax.grid(visible=True, alpha=0.3)
-
+    # Temperature response under P+I control.
     df_proportional_integral.plot(
-       "i",
-       "T_current",
-       ax=_temp_prop_integral_ax,
+        "i",
+        "T_current",
+        ax=_axes[0],
     )
-
-    _temp_prop_integral_ax.set(
-        title = "Room temperature over time (with heat loss) - P+I control",
-        xlabel= "Time (minutes)",
-        ylabel= r"Temperature ($\circ$C)",
+    _axes[0].set(
+        title="Room temperature over time (with heat loss)\nP+I control",
+        xlabel="Time (minutes)",
+        ylabel=r"Temperature ($\circ$C)",
     )
-
-    _temp_prop_integral_ax.axhline(
-        desired, 
-        color="red",
-        linestyle="--",
+    _axes[0].axhline(
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
-    _temp_prop_integral_ax.legend()
+    _axes[0].legend()
+    _axes[0].grid(visible=True, alpha=0.3)
 
-    _temp_prop_integral_ax.grid(visible=True, alpha=0.3)
+    # Integral memory that drives the windup.
+    df_proportional_integral.plot(
+        "i",
+        "cume_error",
+        ax=_axes[1],
+    )
+    _axes[1].set(
+        title="Cumulative error",
+        xlabel="Time (minutes)",
+        ylabel=r"Cumulative error ($\circ$-minutes)",
+    )
+    _axes[1].grid(visible=True, alpha=0.3)
 
+    _fig.tight_layout()
     _fig
+
     return
 
 
 @app.cell
 def windup_diagnostics_figure(df_proportional_integral, plt):
-    _fig, _axes = plt.subplots(1,3,figsize=(14,4))
-
-    df_proportional_integral.plot(
-       "i",
-       "u_percent",
-       ax=_axes[0],
-    )
-
-    df_proportional_integral.plot(
-       "i",
-       "cume_error",
-       ax=_axes[1],
-    )
+    _fig, _axes = plt.subplots(1, 2, figsize=(11, 3))
 
     (df_proportional_integral
-        .assign(u_raw_percent = lambda df_: df_.u_raw.mul(100))
+        .assign(u_raw_percent=lambda df_: df_.u_raw.mul(100))
         .plot(
             "i",
             "u_raw_percent",
-            ax=_axes[2],
+            ax=_axes[0],
+            label="Raw output",
         )
     )
-
-    _axes[0].set(
-        title = "Heater output over time",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Heat output ($\%$)",
+    df_proportional_integral.plot(
+        "i",
+        "u_percent",
+        ax=_axes[0],
+        label="Clipped output",
+        linestyle="-.",
     )
-
-    _axes[0].set_ylim(0,100)
-
+    _axes[0].set(
+        title="Raw vs clipped controller output",
+        xlabel="Time (minutes)",
+        ylabel=r"Controller output ($\%$)",
+    )
+    _axes[0].set_ylim(-50, 150)
+    _axes[0].legend()
     _axes[0].grid(visible=True, alpha=0.3)
 
-    _axes[1].set(
-        title = "Cumulative error over time",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Cumulative error ($\circ$-minutes)",
+    df_proportional_integral.plot(
+        "i",
+        "u_percent",
+        ax=_axes[1],
     )
-
+    _axes[1].set(
+        title="Heater output over time",
+        xlabel="Time (minutes)",
+        ylabel=r"Heat output ($\%$)",
+    )
+    _axes[1].set_ylim(0, 100)
     _axes[1].grid(visible=True, alpha=0.3)
 
-    _axes[2].set(
-        title = "Raw controller output over time",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Raw controller output ($\%$)",
-    )
-
-    _axes[2].set_ylim(-50,150)
-
-    _axes[2].grid(visible=True, alpha=0.3)
-
+    _fig.tight_layout()
     _fig
+
     return
 
 
@@ -555,7 +539,7 @@ def _(mo):
 
 
 @app.cell
-def _(pd):
+def anti_windup_controller(pd):
     def control_step(
         current_temperature, 
         target_temperature, 
@@ -682,9 +666,10 @@ def anti_windup_figure(
     )
 
     _temp_prop_integral_ax.axhline(
-        desired, 
-        color="red",
-        linestyle="--",
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_prop_integral_ax.legend()
@@ -704,73 +689,89 @@ def anti_windup_figure(
     )
 
     _temp_prop_integral_anti_windup_ax.axhline(
-        desired, 
-        color="red",
-        linestyle="--",
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_prop_integral_anti_windup_ax.legend()
 
     _temp_prop_integral_anti_windup_ax.grid(visible=True, alpha=0.3)
 
+    _temp_min = min(
+        df_proportional_integral['T_current'].min(),
+        df_proportional_integral_anti_windup['T_current'].min(),
+    ) - 1
+    _temp_max = max(
+        df_proportional_integral['T_current'].max(),
+        df_proportional_integral_anti_windup['T_current'].max(),
+    ) + 1
+    _temp_prop_integral_ax.set_ylim(_temp_min, _temp_max)
+    _temp_prop_integral_anti_windup_ax.set_ylim(_temp_min, _temp_max)
+
     _fig
+
     return
 
 
 @app.cell
 def anti_windup_diagnostics_figure(df_proportional_integral_anti_windup, plt):
-    _fig, _axes = plt.subplots(1,3,figsize=(14,4))
+    _fig, _axes = plt.subplots(1, 3, figsize=(11, 3))
 
     df_proportional_integral_anti_windup.plot(
-       "i",
-       "u_percent",
-       ax=_axes[0],
+        "i",
+        "cume_error",
+        ax=_axes[0],
     )
-
-    df_proportional_integral_anti_windup.plot(
-       "i",
-       "cume_error",
-       ax=_axes[1],
+    _axes[0].set(
+        title="Cumulative error",
+        xlabel="Time (minutes)",
+        ylabel=r"Cumulative error ($\circ$-minutes)",
     )
+    _axes[0].grid(visible=True, alpha=0.3)
 
     (df_proportional_integral_anti_windup
-        .assign(u_raw_percent = lambda df_: df_.u_raw.mul(100))
+        .assign(u_raw_percent=lambda df_: df_.u_raw.mul(100))
         .plot(
             "i",
             "u_raw_percent",
-            ax=_axes[2],
+            ax=_axes[1],
+            label="Raw output",
         )
     )
-
-    _axes[0].set(
-        title = "Heater output over time \n P+I Control Anti Windup",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Heat output ($\%$)",
+    df_proportional_integral_anti_windup.plot(
+        "i",
+        "u_percent",
+        ax=_axes[1],
+        label="Clipped output",
+        linestyle="-.",
     )
-
-    _axes[0].set_ylim(0,100)
-
-    _axes[0].grid(visible=True, alpha=0.3)
-
     _axes[1].set(
-        title = "Cumulative error over time \n P+I Control Anti Windup",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Cumulative error ($\circ$-minutes)",
+        title="Raw vs clipped controller output",
+        xlabel="Time (minutes)",
+        ylabel=r"Controller output ($\%$)",
     )
-
+    _axes[1].set_ylim(-50, 150)
+    _axes[1].legend()
     _axes[1].grid(visible=True, alpha=0.3)
 
-    _axes[2].set(
-        title = "Raw controller output over time \n P+I Control Anti Windup",
-        xlabel= "Time (minutes)",   
-        ylabel= r"Raw controller output ($\%$)",
+    df_proportional_integral_anti_windup.plot(
+        "i",
+        "u_percent",
+        ax=_axes[2],
     )
-
-    _axes[2].set_ylim(-50,150)
-
+    _axes[2].set(
+        title="Heater output",
+        xlabel="Time (minutes)",
+        ylabel=r"Heat output ($\%$)",
+    )
+    _axes[2].set_ylim(0, 100)
     _axes[2].grid(visible=True, alpha=0.3)
 
+    _fig.tight_layout()
     _fig
+
     return
 
 
@@ -948,8 +949,9 @@ def pid_vs_piaw_figure(
 
     _temp_prop_integral_anti_windup_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_prop_integral_anti_windup_ax.legend()
@@ -969,8 +971,9 @@ def pid_vs_piaw_figure(
     )
     _temp_pid_anti_windup_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_pid_anti_windup_ax.legend()
@@ -1009,19 +1012,19 @@ def pid_contributions_figure(df_pid_contributions, plt):
     )
 
     _axes[0].set(
-        title = "P contribution",
+        title = "P contribution to raw command",
     )
     _axes[0].set_ylim(-40,100)
     _axes[0].grid(visible=True, alpha=0.3)
 
     _axes[1].set(
-        title = "I contribution",    
+        title = "I contribution to raw command",
     )
     _axes[1].set_ylim(0,100)
     _axes[1].grid(visible=True, alpha=0.3)
 
     _axes[2].set(
-        title = "D contribution",    
+        title = "D contribution to raw command",
     )
     _axes[2].set_ylim(-10,10)
     _axes[2].grid(visible=True, alpha=0.3)
@@ -1098,8 +1101,9 @@ def _(desired, df_pd, df_pid, plt):
     )
     _temp_pid_anti_windup_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_pid_anti_windup_ax.legend()
@@ -1119,8 +1123,9 @@ def _(desired, df_pd, df_pid, plt):
     )
     _temp_pd_ax.axhline(
         desired, 
-        color="red",
-        linestyle="--",
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
         label="Desired temperature",
     )
     _temp_pd_ax.legend()
@@ -1192,101 +1197,74 @@ def pd_role_figure(desired, df_heat_loss, df_pd, df_pid, plt):
 
 
 @app.cell(hide_code=True)
-def pd_braking_chart(desired, df_heat_loss, df_pd, pd):
-    import altair as alt
-
-    pd_braking_data = pd.concat(
-        [
-            df_heat_loss[['i', 'T_current']].assign(controller='P-only'),
-            df_pd[['i', 'T_current']].assign(controller='P+D'),
-        ],
-        ignore_index=True,
-    )
-    pd_braking_data['label'] = (
-        pd_braking_data['controller']
-        + ' · '
-        + pd_braking_data['T_current'].map(lambda value: f'{value:.1f}°C')
+def pd_braking_chart(desired, df_heat_loss, df_pd, plt):
+    _fig, (_temperature_axis, _heater_axis) = plt.subplots(
+        nrows=1,
+        ncols=2,
+        figsize=(11, 3),
     )
 
-    controller_colors = alt.Scale(
-        domain=['P-only', 'P+D'],
-        range=['#4C78A8', '#F58518'],
+    df_heat_loss.plot(
+        "i",
+        "T_current",
+        ax=_temperature_axis,
+        label="P-only",
+        color="#4C78A8",
     )
+    df_pd.plot(
+        "i",
+        "T_current",
+        ax=_temperature_axis,
+        label="P+D",
+        color="#F58518",
+    )
+    _temperature_axis.axhline(
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
+        label="Desired temperature",
+    )
+    _temperature_axis.set(
+        title="Temperature response",
+        xlabel="Time (minutes)",
+        ylabel=r"Temperature ($\circ$C)",
+    )
+    _temperature_axis.legend()
+    _temperature_axis.grid(visible=True, alpha=0.3)
 
-    trajectory = (
-        alt.Chart(pd_braking_data)
-        .mark_line(strokeWidth=3)
-        .encode(
-            x=alt.X('i:Q', title='Time (minutes)', scale=alt.Scale(domain=[0, 99])),
-            y=alt.Y(
-                'T_current:Q',
-                title='Temperature (°C)',
-                scale=alt.Scale(domain=[-5, 16]),
-            ),
-            color=alt.Color(
-                'controller:N',
-                title='Controller',
-                scale=controller_colors,
-            ),
-            tooltip=[
-                alt.Tooltip('controller:N', title='Controller'),
-                alt.Tooltip('i:Q', title='Time (minutes)'),
-                alt.Tooltip('T_current:Q', title='Temperature (°C)', format='.2f'),
-            ],
+    (df_heat_loss.assign(heater_percent=lambda df_: df_.u_limited * 100)
+        .plot(
+            "i",
+            "heater_percent",
+            ax=_heater_axis,
+            label="P-only",
+            color="#4C78A8",
         )
     )
-
-    endpoints = (
-        pd_braking_data
-        .sort_values('i')
-        .groupby('controller', as_index=False)
-        .tail(1)
-    )
-
-    endpoint_labels = alt.layer(
-        alt.Chart(endpoints.query("controller == 'P-only'"))
-        .mark_text(align='left', dx=7, dy=-11, fontSize=13)
-        .encode(
-            x='i:Q',
-            y='T_current:Q',
-            text='label:N',
-            color=alt.Color('controller:N', scale=controller_colors, legend=None),
-        ),
-        alt.Chart(endpoints.query("controller == 'P+D'"))
-        .mark_text(align='left', dx=7, dy=11, fontSize=13)
-        .encode(
-            x='i:Q',
-            y='T_current:Q',
-            text='label:N',
-            color=alt.Color('controller:N', scale=controller_colors, legend=None),
-        ),
-    )
-
-    target = (
-        alt.Chart(pd.DataFrame({'target': [desired]}))
-        .mark_rule(color='#E45756', strokeDash=[6, 4], strokeWidth=2)
-        .encode(
-            y=alt.Y('target:Q', title='Temperature (°C)'),
-            tooltip=[alt.Tooltip('target:Q', title='Target (°C)', format='.2f')],
+    (df_pd.assign(heater_percent=lambda df_: df_.u_limited * 100)
+        .plot(
+            "i",
+            "heater_percent",
+            ax=_heater_axis,
+            label="P+D",
+            color="#F58518",
         )
     )
-
-    pd_braking_chart = (
-        (trajectory + endpoint_labels + target)
-        .properties(
-            title=alt.TitleParams(
-                text='Derivative changes the path, not the final error',
-                subtitle='Prediction: which controller should lag? P+D slows the approach, but neither reaches the target.',
-            ),
-            width=650,
-            height=360,
-        )
-        .interactive()
+    _heater_axis.set(
+        title="Heater command",
+        xlabel="Time (minutes)",
+        ylabel="Heater command (%)",
     )
+    _heater_axis.set_ylim(0, 100)
+    _heater_axis.legend()
+    _heater_axis.grid(visible=True, alpha=0.3)
 
+    _fig.tight_layout()
+    pd_braking_chart = _fig
     pd_braking_chart
 
-    return (alt,)
+    return
 
 
 @app.cell(hide_code=True)
@@ -1347,41 +1325,65 @@ def integral_tuning_figure(
     plt,
 ):
     _fig, _ax = plt.subplots(
-       figsize=(7, 4),
-       layout="constrained",
+        figsize=(7, 4),
+        layout="constrained",
     )
 
+    _peak_index_default = df_pid["T_current"].idxmax()
+    _peak_time_default = df_pid.loc[_peak_index_default, "i"]
+    _peak_temp_default = df_pid.loc[_peak_index_default, "T_current"]
+    _peak_index_lower = df_pid_lower_K_i["T_current"].idxmax()
+    _peak_time_lower = df_pid_lower_K_i.loc[_peak_index_lower, "i"]
+    _peak_temp_lower = df_pid_lower_K_i.loc[_peak_index_lower, "T_current"]
+
     df_pid.plot(
-       "i",
-       "T_current",
-       ax=_ax,
-       label=f"P+I+D with K_i={K_i}",
+        "i",
+        "T_current",
+        ax=_ax,
+        label=f"P+I+D with K_i={K_i}",
+        color="#4C78A8",
     )
 
     df_pid_lower_K_i.plot(
-       "i",
-       "T_current",
-       ax=_ax,
-       label=f"P+I+D with K_i={K_i_lower}",
+        "i",
+        "T_current",
+        ax=_ax,
+        label=f"P+I+D with K_i={K_i_lower}",
+        color="#F58518",
     )
 
     _ax.axhline(
-       desired,
-       color="red",
-       linestyle="--",
-       label="Desired temperature",
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
+        label="Desired temperature",
+    )
+    _ax.axvline(
+        _peak_time_default,
+        color="#4C78A8",
+        linestyle=":",
+        alpha=0.8,
+        label=f"K_i={K_i} peak: minute {_peak_time_default}",
+    )
+    _ax.axvline(
+        _peak_time_lower,
+        color="#F58518",
+        linestyle=":",
+        alpha=0.8,
+        label=f"K_i={K_i_lower} peak: minute {_peak_time_lower}",
     )
 
     _ax.set(
-       title="Effect of lowering the integral gain",
-       xlabel="Time (minutes)",
-       ylabel="Temperature (°C)",
+        title="Effect of lowering the integral gain",
+        xlabel="Time (minutes)",
+        ylabel="Temperature (°C)",
     )
-
     _ax.legend()
     _ax.grid(visible=True, alpha=0.3)
 
     _fig
+
     return
 
 
@@ -1393,59 +1395,49 @@ def _(mo):
     return
 
 
-@app.cell
-def integral_tuning_summary(K_i, K_i_lower, df_pid, df_pid_lower_K_i, pd):
-    peak_summary = pd.DataFrame(
-       [
-           {
-               "controller": f"P+I+D, Ki={K_i}",
-               "peak_temperature": df_pid["T_current"].max(),
-               "time_of_peak": df_pid.loc[
-                   df_pid["T_current"].idxmax(), "i"
-               ],
-           },
-           {
-               "controller": f"P+I+D, Ki={K_i_lower}",
-               "peak_temperature": df_pid_lower_K_i["T_current"].max(),
-               "time_of_peak": df_pid_lower_K_i.loc[
-                   df_pid_lower_K_i["T_current"].idxmax(), "i"
-               ],
-           },
-       ]
-    )
-    peak_summary
-    return
-
-
 @app.cell(hide_code=True)
 def pid_lab_controls(mo):
-    K_p_lab = mo.ui.slider(
-        start=0.01,
-        stop=0.10,
-        step=0.005,
-        value=0.05,
-        show_value=True,
-        label='Kₚ',
+    from wigglystuff import HoverSlider
+
+    K_p_lab = mo.ui.anywidget(
+        HoverSlider(
+            start=0.01,
+            stop=0.10,
+            step=0.005,
+            value=0.05,
+            sync_throttle_ms=300,
+            show_value=True,
+            label='Kₚ',
+            width=260,
+        )
     )
-    K_i_lab = mo.ui.slider(
-        start=0.0,
-        stop=0.005,
-        step=0.0005,
-        value=0.0025,
-        show_value=True,
-        label='Kᵢ',
+    K_i_lab = mo.ui.anywidget(
+        HoverSlider(
+            start=0.0,
+            stop=0.005,
+            step=0.0005,
+            value=0.0025,
+            sync_throttle_ms=300,
+            show_value=True,
+            label='Kᵢ',
+            width=260,
+        )
     )
-    K_d_lab = mo.ui.slider(
-        start=0.0,
-        stop=0.20,
-        step=0.01,
-        value=0.10,
-        show_value=True,
-        label='Kᵈ',
+    K_d_lab = mo.ui.anywidget(
+        HoverSlider(
+            start=0.0,
+            stop=0.20,
+            step=0.01,
+            value=0.10,
+            sync_throttle_ms=300,
+            show_value=True,
+            label='K_d',
+            width=260,
+        )
     )
 
     pid_lab_controls = mo.vstack([
-        mo.md('**Predict first:** change one gain at a time and watch how the response changes.'),
+        mo.md('**Predict first:** hover to preview a gain; click to commit it. Change one gain at a time.'),
         mo.hstack([K_p_lab, K_i_lab, K_d_lab], justify='start', gap=1),
     ])
 
@@ -1465,101 +1457,142 @@ def df_pid_lab(
     delta_t,
     desired,
     simulate_proportional_integral_derivative_anti_windup,
-    time_steps,
 ):
-    df_pid_lab = simulate_proportional_integral_derivative_anti_windup(
-        initial_temp=T_start,
-        desired_temp=desired,
-        control_interval=delta_t,
-        max_heating_rate=alpha,
-        proportional_gain=K_p_lab.value,
-        heat_loss=beta,
-        integral_gain=K_i_lab.value,
-        cume_error=0.0,
-        derivative_gain=K_d_lab.value,
-        iterations=time_steps,
+    def control_value(control, key):
+        state = control.value
+        if isinstance(state, dict):
+            return state.get(key, state.get('value'))
+        return state
+
+
+    def preview_value(control):
+        return control_value(control, 'hover_value')
+
+
+    def committed_value(control):
+        return control_value(control, 'value')
+
+
+    def run_lab(proportional_gain, integral_gain, derivative_gain):
+        return simulate_proportional_integral_derivative_anti_windup(
+            initial_temp=T_start,
+            desired_temp=desired,
+            control_interval=delta_t,
+            max_heating_rate=alpha,
+            proportional_gain=proportional_gain,
+            heat_loss=beta,
+            integral_gain=integral_gain,
+            cume_error=0.0,
+            derivative_gain=derivative_gain,
+            iterations=200,
+        )
+
+
+    df_pid_lab_committed = run_lab(
+        committed_value(K_p_lab),
+        committed_value(K_i_lab),
+        committed_value(K_d_lab),
+    )
+    df_pid_lab = run_lab(
+        preview_value(K_p_lab),
+        preview_value(K_i_lab),
+        preview_value(K_d_lab),
     )
     df_pid_lab
 
-    return (df_pid_lab,)
+    return df_pid_lab, df_pid_lab_committed
 
 
 @app.cell(hide_code=True)
-def pid_lab_metrics(desired, df_pid_lab):
-    peak_index = df_pid_lab['T_current'].idxmax()
-    pid_lab_metrics = {
-        'peak_temperature': float(df_pid_lab.loc[peak_index, 'T_current']),
-        'peak_time': int(df_pid_lab.loc[peak_index, 'i']),
-        'final_temperature': float(df_pid_lab['T_current'].iloc[-1]),
-        'final_error': float(desired - df_pid_lab['T_current'].iloc[-1]),
-    }
-    pid_lab_metrics
+def pid_lab_chart(desired, df_pid_lab, df_pid_lab_committed, plt):
+    _fig = plt.figure(figsize=(12, 9), layout="constrained")
+    _grid = _fig.add_gridspec(3, 4, height_ratios=[2, 1, 1])
+    _axis = _fig.add_subplot(_grid[0, :])
+    _diag_axes = [
+        _fig.add_subplot(_grid[1, 0:2]),
+        _fig.add_subplot(_grid[1, 2:4]),
+        _fig.add_subplot(_grid[2, 0:2]),
+        _fig.add_subplot(_grid[2, 2:4]),
+    ]
 
-    return (pid_lab_metrics,)
+    _peak_index = df_pid_lab['T_current'].idxmax()
+    _peak_time = df_pid_lab.loc[_peak_index, 'i']
+    _peak_temperature = df_pid_lab.loc[_peak_index, 'T_current']
 
-
-@app.cell(hide_code=True)
-def pid_lab_summary(mo, pid_lab_metrics):
-    pid_lab_summary = mo.md(
-        f"""
-        **Peak:** {pid_lab_metrics['peak_temperature']:.2f}°C at minute {pid_lab_metrics['peak_time']}<br>
-        **Final:** {pid_lab_metrics['final_temperature']:.2f}°C<br>
-        **Final error:** {pid_lab_metrics['final_error']:.2f}°C
-        """
+    # Temperature response.
+    df_pid_lab_committed.plot(
+        "i",
+        "T_current",
+        ax=_axis,
+        color="#4C78A8",
+        linewidth=3,
+        label="Committed gains",
     )
-    pid_lab_summary
+    df_pid_lab.plot(
+        "i",
+        "T_current",
+        ax=_axis,
+        color="#F58518",
+        linestyle="--",
+        linewidth=2.5,
+        label="Preview gains",
+    )
+    _axis.axhline(
+        desired,
+        color="#4D4D4D",
+        linestyle=":",
+        linewidth=2,
+        label="Desired temperature",
+    )
+    _axis.axvline(
+        _peak_time,
+        color="#F58518",
+        linestyle=":",
+        linewidth=2,
+        label=f"Preview peak: {_peak_temperature:.2f}°C at minute {_peak_time}",
+    )
+    _axis.set(
+        title="PID response under your chosen gains",
+        xlabel="Time (minutes)",
+        ylabel="Temperature (°C)",
+    )
+    _axis.set_xlim(0, 199)
+    _axis.set_ylim(-5, 30)
+    _axis.legend(loc="lower right")
+    _axis.grid(visible=True, alpha=0.3)
 
-    return
-
-
-@app.cell(hide_code=True)
-def pid_lab_chart(alt, desired, df_pid_lab, pd):
-    lab_trajectory = (
-        alt.Chart(df_pid_lab)
-        .mark_line(color='#4C78A8', strokeWidth=3)
-        .encode(
-            x=alt.X('i:Q', title='Time (minutes)', scale=alt.Scale(domain=[0, 99])),
-            y=alt.Y('T_current:Q', title='Temperature (°C)'),
-            tooltip=[
-                alt.Tooltip('i:Q', title='Time (minutes)'),
-                alt.Tooltip('T_current:Q', title='Temperature (°C)', format='.2f'),
-                alt.Tooltip('u_limited:Q', title='Heater output', format='.2f'),
-            ],
+    # Diagnostics, ordered as error, cumulative error, error rate, and heater output.
+    _diagnostics = [
+        ("e", "Error", "Temperature error (°C)"),
+        ("cume_error", "Cumulative error", "Cumulative error"),
+        ("error_rate", "Error rate", "Error rate (°C/minute)"),
+        ("u_limited", "Heater output", "Heater output"),
+    ]
+    for _diag_axis, (_column, _title, _ylabel) in zip(_diag_axes, _diagnostics):
+        df_pid_lab_committed.plot(
+            "i",
+            _column,
+            ax=_diag_axis,
+            color="#4C78A8",
+            linewidth=2,
+            legend=False,
         )
-    )
-
-    lab_target = (
-        alt.Chart(pd.DataFrame({'target': [desired]}))
-        .mark_rule(color='#E45756', strokeDash=[6, 4], strokeWidth=2)
-        .encode(
-            y=alt.Y('target:Q', title='Temperature (°C)'),
-            tooltip=[alt.Tooltip('target:Q', title='Target (°C)', format='.2f')],
+        df_pid_lab.plot(
+            "i",
+            _column,
+            ax=_diag_axis,
+            color="#F58518",
+            linestyle="--",
+            linewidth=2,
+            legend=False,
         )
-    )
+        _diag_axis.set_title(_title)
+        _diag_axis.set_xlabel("Time (minutes)")
+        _diag_axis.set_ylabel(_ylabel)
+        _diag_axis.set_xlim(0, 199)
+        _diag_axis.grid(visible=True, alpha=0.3)
 
-    lab_peak = (
-        alt.Chart(df_pid_lab.loc[[df_pid_lab['T_current'].idxmax()]])
-        .mark_point(color='#F58518', filled=True, size=100)
-        .encode(
-            x='i:Q',
-            y='T_current:Q',
-            tooltip=[
-                alt.Tooltip('i:Q', title='Peak time (minutes)'),
-                alt.Tooltip('T_current:Q', title='Peak temperature (°C)', format='.2f'),
-            ],
-        )
-    )
-
-    pid_lab_chart = (
-        (lab_trajectory + lab_target + lab_peak)
-        .properties(
-            title='PID response under your chosen gains',
-            width=650,
-            height=360,
-        )
-        .interactive()
-    )
-
+    pid_lab_chart = _fig
     pid_lab_chart
 
     return

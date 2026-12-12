@@ -1,0 +1,73 @@
+---
+title: "Pid Story"
+subtitle: "Pid"
+format:
+  html:
+    toc: false
+---
+
+{{< marimo cell="cell-3" >}}
+
+{{< marimo cell="cell-4" >}}
+
+{{< marimo cell="assumptions" >}}
+
+{{< marimo cell="dataframe" >}}
+
+{{< marimo cell="temperature_plot_exploration" >}}
+
+{{< marimo cell="heater_plot_exploration" >}}
+
+{{< marimo cell="combined_figure" >}}
+
+{{< marimo cell="cell-12" >}}
+
+{{< marimo cell="cell-15" >}}
+
+{{< marimo cell="cell-16" >}}
+
+{{< marimo cell="cell-17" >}}
+
+{{< marimo cell="cell-20" >}}
+
+{{< marimo cell="cell-21" >}}
+
+{{< marimo cell="cell-22" >}}
+
+{{< marimo cell="cell-23" >}}
+
+{{< marimo cell="cell-25" >}}
+
+{{< marimo cell="cell-26" >}}
+
+{{< marimo cell="cell-27" >}}
+
+{{< marimo cell="experiment_5_derivative" >}}
+
+{{< marimo cell="run_pid" >}}
+
+{{< marimo cell="pid_contributions" >}}
+
+{{< marimo cell="compare_piaw_pidaw_trajectories" >}}
+
+{{< marimo cell="cell-34" >}}
+
+{{< marimo cell="cell-35" >}}
+
+{{< marimo cell="cell-36" >}}
+
+{{< marimo cell="cell-37" >}}
+
+{{< marimo cell="cell-38" >}}
+
+{{< marimo cell="cell-39" >}}
+
+{{< marimo cell="cell-40" >}}
+
+{{< marimo cell="cell-42" >}}
+
+{{< marimo cell="cell-43" >}}
+
+{{< marimo cell="cell-44" >}}
+
+{{< marimo cell="cell-45" >}}

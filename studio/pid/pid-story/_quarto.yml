@@ -1,2 +1,27 @@
 project:
-  type: default
+  type: website
+
+website:
+  title: "Kaushik Sinha"
+  site-url: https://kaushiksinha.com
+  navbar:
+    title: false
+    left:
+      - href: https://kaushiksinha.com/
+        text: Kaushik Sinha
+      - href: https://kaushiksinha.com/
+        text: Blog
+    right:
+      - href: https://kaushiksinha.com/about.html
+        text: About
+      - text: GitHub
+        href: https://github.com/nasheqlbrm
+      - text: Archive
+        href: https://nasheqlbrm.github.io/blog
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-location: right

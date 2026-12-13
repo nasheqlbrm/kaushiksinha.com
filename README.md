@@ -4,10 +4,14 @@ Primary blog repository for [kaushiksinha.com](https://kaushiksinha.com/).
 
 ## Project structure
 
-- `posts/` contains blog-post registration files. These provide metadata for the
-  Quarto blog listing and feed.
-- `studio/` contains marimo Studio views. For Studio-powered articles, the view's
-  `index.qmd` is the full article source.
+- `posts/` contains full articles for ordinary Quarto posts and short listing
+  registrations for Studio-powered posts. Keep ordinary post assets beside the
+  article; don't copy Studio prose or styles into a registration directory.
+- `studio/` contains marimo Studio views. Keep each Studio article's full prose,
+  view configuration, and article-specific styles together in its view directory.
+- Keep shared blog styles in the root `styles.css` and publishing scripts in
+  `scripts/`. Keep new planning and historical notes in `docs/`, outside the
+  publishing path. Don't commit rendered `_site/` output.
 - `pid.py` is the PID-control marimo notebook and its current interactive example.
 - `studio/deploy.toml` declares Studio views that should be exported into the
   published site.

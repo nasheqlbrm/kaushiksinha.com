@@ -2,17 +2,30 @@
 
 Primary blog repository for [kaushiksinha.com](https://kaushiksinha.com/).
 
-## Current prototype
+## Project structure
 
-The repository currently contains a minimal marimo notebook and a Quarto view:
+- `posts/` contains blog-post registration files. These provide metadata for the
+  Quarto blog listing and feed.
+- `studio/` contains marimo Studio views. For Studio-powered articles, the view's
+  `index.qmd` is the full article source.
+- `pid.py` is the PID-control marimo notebook and its current interactive example.
+- `studio/deploy.toml` declares Studio views that should be exported into the
+  published site.
+- `scripts/export_studio_views.py` performs those exports during deployment.
 
-- `analysis.py` — notebook with a slider and dependent calculation.
-- `studio/analysis/dashboard/` — marimo Studio Quarto view.
-- `posts/` — draft articles.
+For a Studio-powered post, the sources have distinct roles:
 
-The project uses a pinned marimo Studio preview wheel because the released package does not yet include the Quarto provider used by this prototype. The wheel URL and hash are recorded in `pyproject.toml` and `uv.lock`.
+```text
+studio/<project>/<view>/index.qmd  full article and Studio projections
+posts/<date>-<slug>/index.qmd      title/date/categories for the blog listing
+studio/deploy.toml                 notebook, runtime, and output-path mapping
+```
 
-## Reproduce the prototype
+The deployment first renders the ordinary Quarto site, then exports each declared
+Studio view over its corresponding post output. The deployed page is therefore
+the Studio export, while the `posts/` file keeps the article in the blog listing.
+
+## Local development
 
 Prerequisites:
 
@@ -25,27 +38,62 @@ From a fresh clone:
 ```bash
 cd /absolute/path/to/kaushiksinha.com
 uv sync
-uv run marimo check analysis.py
-uv run marimo-studio starters
-uv run marimo edit analysis.py --port 2720
+uv run marimo check pid.py
+uv run marimo-studio doctor --dependencies --target pid.py
 ```
 
-Open <http://127.0.0.1:2720> in a browser. The existing `dashboard` view should open with the Quarto presentation. Its `Rounds` slider should update the displayed square; for example, setting it to `36` should display:
+The PID Studio view can be opened through the paired Studio editor or validated
+with:
+
+```bash
+uv run marimo-studio view preflight pid-story \
+  --target pid.py \
+  --runtime wasm \
+  --json
+```
+
+## Review a published Studio view locally
+
+Do not use `quarto preview` for the final Studio export: its file watcher can
+re-render the ordinary Quarto post after the Studio export and overwrite it.
+Instead, render and export explicitly, then serve `_site` as static files:
+
+```bash
+cd /absolute/path/to/kaushiksinha.com
+quarto render
+uv run python scripts/export_studio_views.py
+python3 -m http.server 3216 --bind 127.0.0.1 --directory _site
+```
+
+Then open:
 
 ```text
-The square of 36 is 1296.
+http://localhost:3216/posts/2026-12-12-pid-control/
 ```
 
-The `starters` command should report this provider as available:
+The exported PID page uses the WASM runtime so readers can change unprepared
+PID gains in the browser. The first load initializes browser-based Python and
+may take several seconds.
 
-```text
-available 1.10.19 marimo-studio/quarto:default
-```
+## Add a future Studio-powered article
 
-No separate `marimo-studio` checkout, Node.js, pnpm, or Pixi installation is needed for the current prototype. Those tools were needed only while investigating and building the Studio provider before the preview wheel became available.
+1. Create the notebook and Studio view.
+2. Put the full narrative in the Studio view's `index.qmd`.
+3. Add a small metadata-only registration file under `posts/`.
+4. Add one entry to `studio/deploy.toml` with the view name, notebook target,
+   runtime, and post output path.
+5. Run the local render/export checks above.
+6. Push to `main`; `.github/workflows/deploy.yml` installs the project, renders
+   Quarto, exports the declared Studio views, and deploys `_site` to GitHub Pages.
 
-## Draft article
+The project uses a pinned marimo Studio preview wheel because the released
+package does not yet include the Quarto provider used here. The wheel URL and
+lock information are recorded in `pyproject.toml` and `uv.lock`.
 
-The setup history and design rationale are in:
+## Existing article
 
-`posts/2026-10-17-marimo-studio-quarto/index.qmd`
+The first Studio-powered article is:
+
+- `studio/pid/pid-story/index.qmd` — PID-control learning story and interactive
+  tuning laboratory.
+- `posts/2026-12-12-pid-control/index.qmd` — blog listing registration.

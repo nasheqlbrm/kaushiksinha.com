@@ -338,34 +338,10 @@ Start from the defaults, write down what you expect to change, then move only
 one slider and inspect both the trajectory and the metrics.
 :::
 
-<details class="implementation-peek">
-<summary>Peek under the hood: the laboratory wiring</summary>
-
-The controls feed the same anti-windup simulation used throughout the story.
-The chart keeps two trajectories: the committed gains and the proposed gains
-under the pointer. The lower rows show four diagnostics in order: error,
-cumulative error, error rate, and heater output.
-
-```python
-def control_value(control, key):
-    state = control.value
-    return state.get(key, state.get('value'))
-
-df_pid_lab_committed = simulate_proportional_integral_derivative_anti_windup(
-    proportional_gain=control_value(K_p_lab, 'value'),
-    integral_gain=control_value(K_i_lab, 'value'),
-    derivative_gain=control_value(K_d_lab, 'value'),
-    # existing plant parameters supply the remaining arguments
-)
-df_pid_lab = simulate_proportional_integral_derivative_anti_windup(
-    proportional_gain=control_value(K_p_lab, 'hover_value'),
-    integral_gain=control_value(K_i_lab, 'hover_value'),
-    derivative_gain=control_value(K_d_lab, 'hover_value'),
-    # existing plant parameters supply the remaining arguments
-)
-```
-
-</details>
+The controls run the same anti-windup simulation used throughout the story.
+The solid line shows the committed gains; the dashed line previews the gains
+under the pointer. The lower panels show error, cumulative error, error rate,
+and heater output.
 
 The interactive tuning controls and diagnostic plots are available in the [Molab notebook](https://molab.marimo.io/github/nasheqlbrm/kaushiksinha.com/blob/main/pid.py).
 

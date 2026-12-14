@@ -1,0 +1,18 @@
+---
+title: "Which subtraction happens first in BasedPL?"
+author: "Kaushik Sinha"
+date: 2026-12-14
+categories: [basedpl, array-programming]
+draft: false
+---
+
+I expected `-/ 3 2 1` to return `0`. I was imagining a running total: start with `3`, subtract `2`, then subtract `1`. But BasedPL returned `2`.
+
+```text
+(3 - 2) - 1   → 0   (my prediction)
+3 - (2 - 1)   → 2   (what -/ does)
+```
+
+The part I had wrong was the grouping. In this [reduction](https://answerdotai.github.io/basedpl/glyphs/slash.html), the first subtraction is `2 - 1`, not `3 - 2`. Two numbers wouldn't have exposed my mistake: with only one subtraction, there's nothing to group.
+
+I checked the result with `uvx --from basedpl==0.1.100 bpl -e '-/ 3 2 1'`.

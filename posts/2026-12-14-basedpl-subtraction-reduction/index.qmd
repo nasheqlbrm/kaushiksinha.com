@@ -15,7 +15,13 @@ I expected `-/ 3 2 1` to return `0`. I was imagining a running total: start with
 
 BasedPL’s [subtraction reduction](https://answerdotai.github.io/basedpl/glyphs/slash.html) groups from right to left: `-/ 3 2 1` means `3 - (2 - 1)`, not `(3 - 2) - 1`. Two numbers wouldn't have exposed my mistake: with only one subtraction, there's nothing to group.
 
-## Run BasedPL locally {#run-basedpl-locally}
+## Run it yourself
+
+### In your browser
+
+No install needed. Open the [BasedPL playground](https://bpl.fast.ai/playground.html) and run `-/ 3 2 1`.
+
+### Run BasedPL locally {#run-basedpl-locally}
 
 [Install `uv`](https://docs.astral.sh/uv/getting-started/installation/) first. You don’t need to install BasedPL separately: `uvx` downloads and runs the pinned version without changing any existing BasedPL installation. Paste this into your terminal:
 

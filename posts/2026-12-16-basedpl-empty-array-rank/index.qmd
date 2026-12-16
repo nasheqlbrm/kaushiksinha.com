@@ -21,7 +21,9 @@ The first reshape makes an empty vector of shape `(0,)`. Its shape has one entry
 
 ## Run it yourself
 
-Follow the [local BasedPL setup](../2026-12-14-basedpl-subtraction-reduction/index.qmd#run-basedpl-locally), then try both examples:
+**In your browser:** No install needed. Open the [BasedPL playground](https://bpl.fast.ai/playground.html) and paste either expression from above, one at a time.
+
+**In your terminal:** Follow the [local BasedPL setup](../2026-12-14-basedpl-subtraction-reduction/index.qmd#run-basedpl-locally), then try both commands:
 
 ```sh
 uvx --from basedpl==0.1.100 bpl -e '≢ ρ 0 ρ 0 1 2'

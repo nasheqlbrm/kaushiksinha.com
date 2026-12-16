@@ -17,10 +17,10 @@ BasedPL’s [subtraction reduction](https://answerdotai.github.io/basedpl/glyphs
 
 ## Run BasedPL locally {#run-basedpl-locally}
 
-[Install `uv`](https://docs.astral.sh/uv/getting-started/installation/), then paste this into your terminal:
+[Install `uv`](https://docs.astral.sh/uv/getting-started/installation/) first. You don’t need to install BasedPL separately: `uvx` downloads and runs the pinned version without changing any existing BasedPL installation. Paste this into your terminal:
 
 ```sh
 uvx --from basedpl==0.1.100 bpl -e '-/ 3 2 1'
 ```
 
-You should see `2`. `uvx` runs the pinned version of BasedPL without changing any BasedPL installation you already have. The `-e` flag evaluates the expression inside the quotes; replace that expression to try another example.
+You should see `2`. The `-e` flag evaluates the expression inside the quotes; replace that expression to try another example.

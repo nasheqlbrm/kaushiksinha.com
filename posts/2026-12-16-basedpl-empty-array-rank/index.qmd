@@ -1,0 +1,31 @@
+---
+title: "Does an empty array have rank zero in BasedPL?"
+author: "Kaushik Sinha"
+date: 2026-12-16
+categories: [basedpl, array-programming]
+draft: false
+---
+
+I expected an array with no elements to have rank zero. I was counting elements, but rank counts axes, even when an axis has length zero.
+
+Read these expressions from right to left: `shape ρ data` makes an array with the requested shape, `ρ array` returns its shape, and `≢` counts the entries in that shape.
+
+What do you predict each expression returns?
+
+```text
+≢ ρ 0 ρ 0 1 2
+≢ ρ 1 0 ρ 0 1 2
+```
+
+The first reshape makes an empty vector of shape `(0,)`. Its shape has one entry, so its rank is **1**. The second makes an array of shape `(1, 0)`. Its shape has two entries, so its rank is **2**. Both arrays have zero elements; what differs is the number of axes.
+
+## Run it yourself
+
+Follow the [local BasedPL setup](../2026-12-14-basedpl-subtraction-reduction/index.qmd#run-basedpl-locally), then try both examples:
+
+```sh
+uvx --from basedpl==0.1.100 bpl -e '≢ ρ 0 ρ 0 1 2'
+uvx --from basedpl==0.1.100 bpl -e '≢ ρ 1 0 ρ 0 1 2'
+```
+
+I got `1ₓ` and `2ₓ`, respectively.

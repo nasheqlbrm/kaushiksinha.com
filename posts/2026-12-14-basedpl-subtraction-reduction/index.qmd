@@ -15,4 +15,12 @@ I expected `-/ 3 2 1` to return `0`. I was imagining a running total: start with
 
 BasedPL’s [subtraction reduction](https://answerdotai.github.io/basedpl/glyphs/slash.html) groups from right to left: `-/ 3 2 1` means `3 - (2 - 1)`, not `(3 - 2) - 1`. Two numbers wouldn't have exposed my mistake: with only one subtraction, there's nothing to group.
 
-I checked the result with `uvx --from basedpl==0.1.100 bpl -e '-/ 3 2 1'`.
+## Run BasedPL locally {#run-basedpl-locally}
+
+[Install `uv`](https://docs.astral.sh/uv/getting-started/installation/), then paste this into your terminal:
+
+```sh
+uvx --from basedpl==0.1.100 bpl -e '-/ 3 2 1'
+```
+
+You should see `2`. `uvx` runs the pinned version of BasedPL without changing any BasedPL installation you already have. The `-e` flag evaluates the expression inside the quotes; replace that expression to try another example.

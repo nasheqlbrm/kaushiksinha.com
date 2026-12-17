@@ -90,9 +90,10 @@ may take several seconds.
 6. Push to `main`; `.github/workflows/deploy.yml` installs the project, renders
    Quarto, exports the declared Studio views, and deploys `_site` to GitHub Pages.
 
-The project uses a pinned marimo Studio preview wheel because the released
-package does not yet include the Quarto provider used here. The wheel URL and
-lock information are recorded in `pyproject.toml` and `uv.lock`.
+This project pins marimo Studio `0.4.3.dev2` and marimo `0.25.2`. Studio
+`0.4.2` also includes the Quarto provider, but we haven't tested the PID
+article's WASM export on that version. Before changing either pin, verify that
+the article exports and that changing PID gains updates the plot in the browser.
 
 ## Existing article
 

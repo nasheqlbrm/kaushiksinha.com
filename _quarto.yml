@@ -20,6 +20,9 @@ website:
       - icon: github
         text: GitHub
         href: https://github.com/nasheqlbrm
+      - icon: rss
+        text: RSS
+        href: /index.xml
       - text: Archive
         href: https://nasheqlbrm.github.io/blog
 

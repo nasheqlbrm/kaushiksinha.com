@@ -94,6 +94,8 @@ This project pins marimo Studio `0.4.3.dev2` and marimo `0.25.2`. Studio
 `0.4.2` also includes the Quarto provider, but we haven't tested the PID
 article's WASM export on that version. Before changing either pin, verify that
 the article exports and that changing PID gains updates the plot in the browser.
+See the [Studio upgrade checklist](docs/marimo-studio-upgrade.md) for the tested
+browser-host migration and remaining CI checks.
 
 ## Existing article
 

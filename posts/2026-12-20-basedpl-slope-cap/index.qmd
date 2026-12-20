@@ -2,6 +2,7 @@
 title: "Fitting a line in BasedPL: what if the slope is capped?"
 author: "Kaushik Sinha"
 date: 2026-12-20
+description: "See why an upper bound on the slope can force the best fit to the boundary, then compute the intercept in BasedPL. Includes a runnable example."
 categories: [basedpl, numerical-algorithms]
 ---
 

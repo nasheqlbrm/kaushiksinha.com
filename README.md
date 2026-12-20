@@ -29,6 +29,16 @@ The deployment first renders the ordinary Quarto site, then exports each declare
 Studio view over its corresponding post output. The deployed page is therefore
 the Studio export, while the `posts/` file keeps the article in the blog listing.
 
+## RSS summaries
+
+The blog listing uses `feed.type: partial` in `index.qmd`. Quarto uses a
+post's `description`, or its first paragraph if no description is set. Give
+math-heavy posts a short, plain-text `description` in their front matter:
+full-content feeds turn inline equations into unsized images that can appear
+oversized in readers such as NetNewsWire. The full article stays on the site.
+After adding a math-heavy post, run `quarto render` and check its item in
+`_site/index.xml` for the summary and a working article link.
+
 ## Local development
 
 Prerequisites:

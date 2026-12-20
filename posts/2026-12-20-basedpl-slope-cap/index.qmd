@@ -5,13 +5,19 @@ date: 2026-12-20
 categories: [basedpl, numerical-algorithms]
 ---
 
-For $x=[0,2,3]$ and observations $[2,4,9]$, the unrestricted least-squares line has slope $15/7$. What if we require $b\leq 2$, but still let the intercept vary? The unrestricted fit is no longer allowed. The best allowed slope is exactly $2$.
+For $x=[0,2,3]$ and observations $[2,4,9]$, the unrestricted least-squares line has slope $\frac{15}{7}$. What if we require $b\leq 2$, but still let the intercept vary? The unrestricted fit is no longer allowed. The best allowed slope is exactly $2$.
 
 ## Why the cap binds
 
-Start at any line with slope strictly below $2$. Move a small fraction of the way toward the unrestricted best fit, changing **both** the intercept and the slope. A small enough move keeps the slope below $2$.
+The [first note shows why the cross terms vanish](../2026-12-19-basedpl-line-fitting/index.qmd#why-the-best-fit-is-unique): the excess squared error above the unrestricted minimum is the sum of the squared differences from its predictions.
 
-At the unrestricted fit, the residual sum and the $x$-weighted residual sum are zero. When we expand the squared error around that fit, the cross term vanishes. The excess error is therefore just the sum of the squared changes in predictions. If we cut our distance to the unrestricted fit in half, the excess error drops to a quarter. A halfway move might cross the cap, but even a smaller move lowers the score. So no line with slope strictly below $2$ can be optimal.
+Start at any line with slope strictly below $2$. Move a fraction $t$ of the way toward the unrestricted fit, changing **both** the intercept and the slope. Each prediction difference from that fit shrinks by a factor of $1-t$, so the excess error becomes
+
+$$
+E_{\text{after}}=(1-t)^2 E_{\text{before}}.
+$$
+
+A halfway move would leave one quarter of the excess error, but it might cross the cap. A small enough positive step stays below $2$ and still lowers the score. So no line with slope strictly below $2$ can be optimal.
 
 ## Once the slope is fixed
 
@@ -22,7 +28,7 @@ mean ← +/÷≢
 intercept ← (mean observations) - (slope × mean x)
 ```
 
-Here that gives $a=5-2(5/3)=5/3$. The residuals are $[1/3,-5/3,4/3]$, so the squared error is $14/3$. The example uses the boundary slope we justified above; it doesn't assume every slope cap binds.
+Here that gives $a=5-2\cdot\frac{5}{3}=\frac{5}{3}$. The residuals are $\frac{1}{3}[1,-5,4]$, so the squared error is $\frac{14}{3}$. The example uses the boundary slope we justified above; it doesn't assume every slope cap binds.
 
 [Download `line_fit_slope_cap.bpl`](line_fit_slope_cap.bpl), then run it from the download directory:
 

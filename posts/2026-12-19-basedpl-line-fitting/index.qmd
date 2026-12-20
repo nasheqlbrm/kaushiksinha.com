@@ -5,11 +5,37 @@ date: 2026-12-19
 categories: [basedpl, numerical-algorithms]
 ---
 
-Given an intercept and a slope, there’s nothing to guess. Predict each observation, subtract the predictions from the observations, square the residuals, and add them up. That gives one score for one line.
+Given an intercept and a slope, there’s nothing to guess. Predict each observation, subtract the predictions from the observations to get the residuals, square these residuals, and add them up. That gives one score for one line.
 
-Fitting asks a different question: which intercept and slope give the lowest score? Trying a few lines can show that one is better than another, but it can’t show that you’ve found the best. For $x=[0,2,3]$ and observations $[2,4,9]$, $5/3+2x$ has the best intercept **with the slope fixed at 2**. Freeing the slope gives a better line: $10/7+(15/7)x$.
+Fitting asks a different question: which intercept and slope give the lowest score? Trying a few lines can show that one is better than another, but it can’t show that you’ve found the best. For $x=[0,2,3]$ and observations $[2,4,9]$, $\frac{5}{3}+2x$ has the best intercept **with the slope fixed at 2**. Freeing the slope gives a better line: $\frac{10}{7}+\frac{15}{7}x$.
 
-At that best fit, both the residual sum and the $x$-weighted residual sum are zero. That makes the cross term vanish when changing the line: the score increases by the sum of the squared changes in the predictions. On these data, any different line changes at least one prediction, so the best fit is unique.
+## Why the best fit is unique
+
+**The two residual sums vanish.** Write $r_i=y_i-a-bx_i$ and $S(a,b)=\sum_i r_i^2$. Changing the intercept changes each residual at rate $-1$; changing the slope changes it at rate $-x_i$. So
+
+$$
+\frac{\partial S}{\partial a}=-2\sum_i r_i,
+\qquad
+\frac{\partial S}{\partial b}=-2\sum_i x_i r_i.
+$$
+
+Both derivatives must be zero at an unrestricted minimum. The fitted intercept is $\frac{10}{7}$ and the slope is $\frac{15}{7}$. The residuals are $\frac{1}{7}[4,-12,8]$: their sum is zero, and so is their $x$-weighted sum, $\frac{0-24+24}{7}$.
+
+**The average prediction equals the average observation.** With $\hat y_i=a+bx_i$, the zero-sum condition says
+
+$$
+0=\frac{1}{n}\sum_i r_i=\bar y-\overline{\hat y}=\bar y-(a+b\bar x).
+$$
+
+So for any fixed slope, $a=\bar y-b\bar x$. At slope 2, that’s $5-2\cdot\frac{5}{3}=\frac{5}{3}$.
+
+**Every other line scores worse.** Changing the intercept and slope by $d_a$ and $d_b$ changes prediction $i$ by $d_a+d_bx_i$. Subtracting the old score from the new one gives
+
+$$
+\sum_i (d_a+d_bx_i)^2 - 2d_a\sum_i r_i - 2d_b\sum_i x_i r_i.
+$$
+
+The last two terms vanish by the residual checks above, leaving only squared prediction changes. A tie would require every prediction change to be zero: at $x=0$ that forces $d_a=0$, and at $x=2$ it then forces $d_b=0$. So the line is the unique best fit.
 
 ## Example index
 
@@ -20,3 +46,7 @@ From the directory containing the downloaded file:
 ```sh
 uvx --from basedpl==0.1.100 bpl line_squared_error.bpl
 ```
+
+**Recall check:** Can you recover the intercept and slope from the two zero-residual-sum conditions without looking at the fitted values?
+
+**Next:** [What if the slope is capped?](../2026-12-20-basedpl-slope-cap/index.qmd)

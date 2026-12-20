@@ -1,0 +1,22 @@
+---
+title: "Fitting a line in BasedPL: from predictions to squared error"
+author: "Kaushik Sinha"
+date: 2026-12-19
+categories: [basedpl, numerical-algorithms]
+---
+
+Given an intercept and a slope, there’s nothing to guess. Predict each observation, subtract the predictions from the observations, square the residuals, and add them up. That gives one score for one line.
+
+Fitting asks a different question: which intercept and slope give the lowest score? Trying a few lines can show that one is better than another, but it can’t show that you’ve found the best. For $x=[0,2,3]$ and observations $[2,4,9]$, $5/3+2x$ has the best intercept **with the slope fixed at 2**. Freeing the slope gives a better line: $10/7+(15/7)x$.
+
+At that best fit, both the residual sum and the $x$-weighted residual sum are zero. That makes the cross term vanish when changing the line: the score increases by the sum of the squared changes in the predictions. On these data, any different line changes at least one prediction, so the best fit is unique.
+
+## Example index
+
+- [Download `line_squared_error.bpl`](line_squared_error.bpl) — scores the fixed line $1+2x$ on a separate dataset: $x=[0,1,3]$, observations $[2,1,8]$. It prints `6`; it does not fit the line.
+
+From the directory containing the downloaded file:
+
+```sh
+uvx --from basedpl==0.1.100 bpl line_squared_error.bpl
+```

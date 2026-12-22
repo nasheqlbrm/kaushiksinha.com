@@ -39,7 +39,7 @@ The first term vanishes because the residuals $r_i$ come from the **starting, un
 
 The factor $\frac{14}{3}$ comes from summing the squares of the centered inputs $[\frac{-5}{3},\;\frac{1}{3},\;\frac{4}{3}]$.
 
-For example, at $b=1$ the squared distance to $\frac{15}{7}$ is $\left(\frac{8}{7}\right)^2$. At $b=2$ it is $\left(\frac{1}{7}\right)^2$. With the intercept refitted at each slope, both distances are multiplied by the same positive factor. So $b=2$ has one sixty-fourth of the **excess** squared error at $b=1$. The same comparison works for every $b<2$: the cap $2$ is the closest allowed slope to $\frac{15}{7}$.
+For example, at $b=1$ the squared distance to $\frac{15}{7}$ is $\left(\frac{8}{7}\right)^2$. At $b=2$ it is $\left(\frac{1}{7}\right)^2$. With the intercept refitted at each slope, both distances are multiplied by the same positive factor. So $b=2$ has one sixty-fourth of the **excess** squared error at $b=1$. The same comparison works for every $b<2$ so the cap $2$ is the closest that the slope can get to $\frac{15}{7}$.
 
 ## Once the slope is fixed
 

@@ -6,7 +6,7 @@ description: "See why an upper bound on the slope can force the best fit to the 
 categories: [basedpl, numerical-algorithms]
 ---
 
-For $x=[0,2,3]$ and observations $[2,4,9]$, the unrestricted least-squares line has slope $\frac{15}{7}$. What if we require $b\leq 2$, but still let the intercept vary? The unrestricted fit is no longer allowed. The best allowed slope is exactly $2$.
+For $x=[0,2,3]$ and observations $[2,4,9]$, the unrestricted least-squares line has slope $\frac{15}{7}$. Next suppose that the unrestricted fit is no longer allowed. This note shows why the best allowed slope in this case is exactly $2$.
 
 ## Why the cap binds
 

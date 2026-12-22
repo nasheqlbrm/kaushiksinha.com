@@ -1,0 +1,38 @@
+---
+title: "What happens when the slope cap moves?"
+author: "Kaushik Sinha"
+date: 2026-12-21
+description: "Raise the slope cap from 2 to 3. Does the fitted slope go all the way to 3?"
+categories: [basedpl, numerical-algorithms]
+---
+
+In [the previous note](../2026-12-20-basedpl-slope-cap/index.qmd), the best slope was $2$ when we required $b\le 2$. Now raise the cap to $3$. Before reading on, predict: does the fitted slope go all the way to $3$, or does it stop somewhere in between?
+
+## Change the slope, then refit the intercept
+
+We're still using $x=[0,2,3]$ and $y=[2,4,9]$. The average prediction is $a+b\bar x$. Here $\bar x=5/3$, so if we raised the slope by $1$ and kept the intercept fixed, the average prediction would rise by $5/3$. To match the average observation $\bar y$ again, we'd lower the intercept by the same amount. At any slope $b$, we can match those two averages by setting $a=\bar y-b\bar x$.
+
+Once we do that, the [calculation in the previous note](../2026-12-20-basedpl-slope-cap/index.qmd#why-the-cap-binds) gives the extra squared error compared with the best fit without a cap:
+
+$$
+\operatorname{SSE}(b)-\operatorname{SSE}(15/7)
+=\frac{14}{3}\left(b-\frac{15}{7}\right)^2.
+$$
+
+## The slope follows the cap, then stops
+
+The farther a slope is from $15/7$, the more error it adds. So pick the **closest allowed slope** to $15/7$. If the cap is below $15/7$, that's the cap itself. If the cap is at or above $15/7$, we can use $15/7$ and there's no reason to go farther.
+
+| Cap $c$ | Fitted slope | Why |
+|:---|:---|:---|
+| $2$ | $2$ | The best slope without a cap is out of reach. |
+| $15/7$ | $15/7$ | The fit touches the cap, but removing the cap wouldn't change it. |
+| $3$ | $15/7$ | The best slope without a cap is already allowed. |
+
+In short, $b_{\mathrm{fit}}=\min(c,15/7)$. Picking the closest allowed value is called *projection*.
+
+One exception to keep in mind: if all the $x$ values were the same, refitting the intercept would make every slope predict $\bar y$ at that one input. Then every allowed slope would score the same.
+
+**Try it the other way:** Start with the cap at $3$ and lower it to $2$. When does the fitted slope start to move?
+
+A cap changes which slopes are allowed. A penalty takes a different approach: it leaves the slopes available but changes how we score them.

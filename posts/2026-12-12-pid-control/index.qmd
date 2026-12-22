@@ -3,7 +3,7 @@ title: "PID control: learning by heating a room"
 subtitle: "A concept-first journey from proportional control to a bounded tuning laboratory"
 author: "Kaushik Sinha"
 date: 2026-12-12
-categories: [control, pid, marimo]
+categories: [control, marimo]
 draft: false
 format:
   html:

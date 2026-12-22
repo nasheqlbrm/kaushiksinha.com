@@ -31,6 +31,19 @@ At the **unrestricted least-squares fit**, both derivatives vanish. The resultin
 These two zeros don’t mean the score stays put when you nudge the line. They mean that if you make the same nudge half as big, you add only a quarter as much squared error. The calculation below shows why.
 :::
 
+<details>
+<summary>Why does the score change if the derivative is zero?</summary>
+
+Keep the slope fixed and change the intercept by $h$. Each residual goes from $r_i$ to $r_i-h$. With three observations, the change in the score is
+
+$$
+\sum_i\big[(r_i-h)^2-r_i^2\big]=-2h\sum_i r_i+3h^2.
+$$
+
+At the best fit, $\sum_i r_i=0$, but the $3h^2$ stays. Any nonzero nudge adds error. To see what the derivative measures, divide that change by $h$: you get $3h$, which tends to zero as the nudge shrinks.
+
+</details>
+
 With fitted intercept $\frac{10}{7}$ and slope $\frac{15}{7}$, the residuals are $\frac{1}{7}[4,-12,8]$. Their sum is $\frac{4-12+8}{7}=0$, and their $x$-weighted sum is $\frac{0-24+24}{7}=0$.
 
 **Pause and work it out.** If the residuals sum to zero, why must the average prediction equal the average observation?

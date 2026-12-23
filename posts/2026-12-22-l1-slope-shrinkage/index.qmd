@@ -75,7 +75,7 @@ $$
 
 The intercept is refitted for each $b$. The subscript tells us which penalty weight we're using; we keep it fixed when comparing two slopes.
 
-Take a step $0<\varepsilon<b^*$, so the new slope is still positive. Subtract the old score from the new one:
+Consider steps $0\le\varepsilon\le b^*$. At one end, $\varepsilon=0$ leaves the slope where it was. At the other, $\varepsilon=b^*$ sets the slope to zero. Throughout this interval, the new slope is nonnegative, so $|b^*-\varepsilon|=b^*-\varepsilon$, even at zero. Subtract the old score from the new one:
 
 $$
 \begin{aligned}
@@ -91,9 +91,9 @@ $$
 
 The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step smaller than both $b^*$ and $3\lambda/14$ lowers the total score. So staying at $b^*$ isn't best.
 
-## How far does it move before reaching zero?
+## How far does it move toward zero?
 
-A small step helps, but which step lowers the score the most? To find the best step while the slope is still positive, differentiate the same expression, $\tfrac{14}{3}\varepsilon^2-\lambda\varepsilon$, with respect to $\varepsilon$ and set the derivative to zero:
+A small step helps, but which step gives the lowest score? Differentiate $\tfrac{14}{3}\varepsilon^2-\lambda\varepsilon$ with respect to $\varepsilon$ to find where the derivative is zero:
 
 $$
 \tfrac{28}{3}\varepsilon-\lambda=0
@@ -101,6 +101,10 @@ $$
 \varepsilon=\tfrac{3}{28}\lambda.
 $$
 
-The quadratic opens upward, so this gives the best step while $b^*-\varepsilon>0$. The formula reaches zero slope when $\varepsilon=b^*$, at $\lambda=(28/3)(15/7)=20$. That's where we'll stop: the calculation assumed the new slope was positive.
+The derivative is negative before $\varepsilon=3\lambda/28$ and positive after it. So as we take a bigger step, the score falls up to that point and rises after it, as long as we stay in the interval.
 
-**Next question.** For $\lambda>20$, the formula would give a negative slope if we kept using it. Why can’t a negative slope beat $b=0$ once we account for the absolute value in the penalty?
+At $\lambda=(28/3)(15/7)=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative stays negative all the way to the endpoint: zero is still best **among nonnegative slopes**.
+
+Why not go farther? A step past the endpoint makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. The score formula above no longer applies.
+
+**Next question.** Once you account for that change in the penalty, can a negative slope beat $b=0$?

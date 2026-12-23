@@ -67,11 +67,19 @@ Subtracting the old SSE removes $\sum_i r_i^2$. The new cross term splits into $
 
 ## Compare changes
 
-Take a step $0<\varepsilon<b^*$, so the new slope is still positive. To find the total change, subtract the old score (squared error plus penalty) from the new one:
+For a trial slope $b$, call the squared error plus the penalty the **penalized score**:
+
+$$
+F_\lambda(b)=\operatorname{SSE}(b)+\lambda|b|.
+$$
+
+The intercept is refitted for each $b$. The subscript tells us which penalty weight we're using; we keep it fixed when comparing two slopes.
+
+Take a step $0<\varepsilon<b^*$, so the new slope is still positive. Subtract the old score from the new one:
 
 $$
 \begin{aligned}
-\text{Total change}
+F_\lambda(b^*-\varepsilon)-F_\lambda(b^*)
 &= \bigl[\operatorname{SSE}(b^*-\varepsilon)+\lambda|b^*-\varepsilon|\bigr]\\
 &\quad - \bigl[\operatorname{SSE}(b^*)+\lambda|b^*|\bigr]\\
 &= \tfrac{14}{3}\varepsilon^2

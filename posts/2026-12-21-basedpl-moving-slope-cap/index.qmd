@@ -36,3 +36,5 @@ One exception to keep in mind: if all the $x$ values were the same, refitting th
 **Try it the other way:** Start with the cap at $3$ and lower it to $2$. When does the fitted slope start to move?
 
 A cap changes which slopes are allowed. A penalty takes a different approach: it leaves the slopes available but changes how we score them.
+
+**Next:** [Why does an L1 penalty shrink the fitted slope?](../2026-12-22-l1-slope-shrinkage/index.qmd)

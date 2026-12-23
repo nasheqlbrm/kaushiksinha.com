@@ -1,0 +1,98 @@
+---
+title: "Why does an L1 penalty shrink the fitted slope?"
+author: "Kaushik Sinha"
+date: 2026-12-22
+description: "Add a penalty for the size of the slope. Why does the best slope move toward zero, and how far does it move while it stays positive?"
+categories: [numerical-algorithms]
+---
+
+In [the previous note](../2026-12-21-basedpl-moving-slope-cap/index.qmd), a cap changed which slopes we could use. Here we let the slope take any value but add $\lambda|b|$ to the squared error. This is an *L1 penalty*: we pay in proportion to the size of the slope, regardless of its sign.
+
+For the same data, $x=[0,2,3]$ and $y=[2,4,9]$, the best slope without a penalty is $b^*=15/7$. Before reading on, predict: does a small positive $\lambda$ leave that slope where it is, move it toward zero, or move it away from zero?
+
+## Lower the slope, then refit the intercept
+
+Start at the unrestricted fit $(a^*,b^*)$, with residuals $r_i=y_i-a^*-b^*x_i$. Lower the slope by a step $\varepsilon>0$. If we held the intercept fixed, each residual would become $y_i-a^*-(b^*-\varepsilon)x_i = r_i+\varepsilon x_i$. But we want to compare slopes **after refitting the intercept**. For a lowered slope $b^{\ast}-\varepsilon$, the refitted intercept is
+
+$$
+\bar y-(b^*-\varepsilon)\bar x = a^*+\varepsilon\bar x,
+$$
+
+so the new residual is $y_i-(a^*+\varepsilon\bar x)-(b^*-\varepsilon)x_i = r_i+\varepsilon(x_i-\bar x)$.
+
+Writing $\operatorname{SSE}(b)$ for the squared error *with the intercept refitted*, expanding the squares and subtracting the old SSE gives
+
+$$
+\begin{aligned}
+\operatorname{SSE}(b^*-\varepsilon)-\operatorname{SSE}(b^*)
+&= \varepsilon^2\sum_i(x_i-\bar x)^2
+   +2\varepsilon\sum_i r_i x_i
+   -2\varepsilon\bar x\sum_i r_i\\
+&= \tfrac{14}{3}\varepsilon^2.
+\end{aligned}
+$$
+
+The last two terms vanish because $\sum_i r_i x_i=0$ and $\sum_i r_i=0$ at the unrestricted fit. Those are [the two residual conditions from the first note](../2026-12-19-basedpl-line-fitting/index.qmd#residual-conditions).
+
+<details>
+<summary>Work through the expansion line by line</summary>
+
+If you're rereading, try expanding the square first with the intercept fixed, then with it refitted. What changes in the cross term?
+
+With the intercept fixed at $a^*$, the squared error would be
+
+$$
+\begin{aligned}
+\sum_i\bigl(y_i-a^*-(b^*-\varepsilon)x_i\bigr)^2
+&=\sum_i(r_i+\varepsilon x_i)^2\\
+&=\sum_i r_i^2+\varepsilon^2\sum_i x_i^2
+  +2\varepsilon\sum_i r_i x_i.
+\end{aligned}
+$$
+
+Refitting raises the intercept by $\varepsilon\bar x$, so each residual loses that amount. The same expansion now gives
+
+$$
+\begin{aligned}
+\sum_i\bigl(y_i-(a^*+\varepsilon\bar x)-(b^*-\varepsilon)x_i\bigr)^2
+&=\sum_i\bigl(r_i+\varepsilon(x_i-\bar x)\bigr)^2\\
+&=\sum_i r_i^2+\varepsilon^2\sum_i(x_i-\bar x)^2
+  +2\varepsilon\sum_i r_i(x_i-\bar x).
+\end{aligned}
+$$
+
+Subtracting the old SSE removes $\sum_i r_i^2$. The new cross term splits into $2\varepsilon\sum_i r_i x_i-2\varepsilon\bar x\sum_i r_i$, so refitting uses both zero-sum conditions. The remaining multiplier is $(-5/3)^2+(1/3)^2+(4/3)^2=14/3$.
+
+</details>
+
+## Compare changes
+
+Take a step $0<\varepsilon<b^*$, so the new slope is still positive. To find the total change, subtract the old score (squared error plus penalty) from the new one:
+
+$$
+\begin{aligned}
+\text{Total change}
+&= \bigl[\operatorname{SSE}(b^*-\varepsilon)+\lambda|b^*-\varepsilon|\bigr]\\
+&\quad - \bigl[\operatorname{SSE}(b^*)+\lambda|b^*|\bigr]\\
+&= \tfrac{14}{3}\varepsilon^2
+   +\underbrace{\lambda(b^*-\varepsilon)-\lambda b^*}_{\text{change in penalty}}\\
+&= \tfrac{14}{3}\varepsilon^2-\lambda\varepsilon\\
+&= \varepsilon\bigl(\tfrac{14}{3}\varepsilon-\lambda\bigr).
+\end{aligned}
+$$
+
+The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step smaller than both $b^*$ and $3\lambda/14$ lowers the total score. So staying at $b^*$ isn't best.
+
+## How far does it move before reaching zero?
+
+A small step helps, but which step lowers the score the most? To find the best step while the slope is still positive, differentiate the same expression, $\tfrac{14}{3}\varepsilon^2-\lambda\varepsilon$, with respect to $\varepsilon$ and set the derivative to zero:
+
+$$
+\tfrac{28}{3}\varepsilon-\lambda=0
+\qquad\Longrightarrow\qquad
+\varepsilon=\tfrac{3}{28}\lambda.
+$$
+
+The quadratic opens upward, so this gives the best step while $b^*-\varepsilon>0$. The formula reaches zero slope when $\varepsilon=b^*$, at $\lambda=(28/3)(15/7)=20$. That's where we'll stop: the calculation assumed the new slope was positive.
+
+**Next question.** For $\lambda>20$, the formula would give a negative slope if we kept using it. Why can’t a negative slope beat $b=0$ once we account for the absolute value in the penalty?

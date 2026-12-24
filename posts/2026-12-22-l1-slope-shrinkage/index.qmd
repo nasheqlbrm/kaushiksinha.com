@@ -75,7 +75,7 @@ $$
 
 The intercept is refitted for each $b$. The subscript tells us which penalty weight we're using; we keep it fixed when comparing two slopes.
 
-Consider steps $0\le\varepsilon\le b^*$. At one end, $\varepsilon=0$ leaves the slope where it was. At the other, $\varepsilon=b^*$ sets the slope to zero. Throughout this interval, the new slope is nonnegative, so $|b^*-\varepsilon|=b^*-\varepsilon$, even at zero. Subtract the old score from the new one:
+Consider trial slope $b = b^{\ast}-\varepsilon$ with step satisfying $0\le\varepsilon\le b^*$. At one end, $\varepsilon=0$ leaves the slope at the unrestricted fit. At the other, $\varepsilon=b^*$ sets the slope to zero. Throughout this interval, the new slope is nonnegative, so $|b^*-\varepsilon|=b^*-\varepsilon$, even at zero. Subtract the old penalized score from the new one:
 
 $$
 \begin{aligned}
@@ -93,7 +93,7 @@ The SSE cost is **quadratic** in the step, but the penalty savings are **linear*
 
 ## How far does it move toward zero?
 
-A small step helps, but which step gives the lowest score? Differentiate $\tfrac{14}{3}\varepsilon^2-\lambda\varepsilon$ with respect to $\varepsilon$ to find where the derivative is zero:
+A small step helps, but which $\varepsilon$ gives the lowest penalized score? Differentiate $\tfrac{14}{3}\varepsilon^2-\lambda\varepsilon$ with respect to $\varepsilon$ to find where the derivative is zero:
 
 $$
 \tfrac{28}{3}\varepsilon-\lambda=0

@@ -89,7 +89,7 @@ F_\lambda(b^*-\varepsilon)-F_\lambda(b^*)
 \end{aligned}
 $$
 
-The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step smaller than both $b^*$ and $3\lambda/14$ lowers the total score. So staying at $b^*$ isn't best.
+The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step $\varepsilon$ smaller than both $\frac{3}{14}\lambda$ and $b^*$ lowers the total score. So staying at $b^*$ isn't best.
 
 ## How far does it move toward zero?
 
@@ -101,9 +101,9 @@ $$
 \varepsilon=\tfrac{3}{28}\lambda.
 $$
 
-The derivative is negative before $\varepsilon=3\lambda/28$ and positive after it. So as we take a bigger step, the score falls up to that point and rises after it, as long as we stay in the interval.
+The derivative is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. So as we take a bigger step, the score falls up to that point and rises after it, as long as $0\le\varepsilon\le b^*$.
 
-At $\lambda=(28/3)(15/7)=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative stays negative all the way to the endpoint: zero is still best **among nonnegative slopes**.
+At $\lambda=\frac{28}{3}\times\frac{15}{7}=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative stays negative all the way to the endpoint: zero is still best **among nonnegative slopes**.
 
 Why not go farther? A step past the endpoint makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. The score formula above no longer applies.
 

@@ -101,10 +101,11 @@ $$
 \varepsilon=\tfrac{3}{28}\lambda.
 $$
 
-The derivative is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. So as we take a bigger step, the score falls up to that point and rises after it, as long as $0\le\varepsilon\le b^*$.
+The derivative is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. For $0<\lambda<20$, the score falls until $\varepsilon=3\lambda/28$ and rises after it, within the interval $0\le\varepsilon\le b^*$. That step is smaller than $b^*$, so the best slope is still positive.
 
-At $\lambda=\frac{28}{3}\times\frac{15}{7}=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative stays negative all the way to the endpoint: zero is still best **among nonnegative slopes**.
+At $\lambda=\frac{28}{3}\times\frac{15}{7}=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative, $\frac{28}{3}\varepsilon-\lambda$, stays negative for a step size $\varepsilon$ increasing from $0$ and then going  all the way to the endpoint $b^*$. So a slope of zero is still the best **among nonnegative slopes**.
 
-Why not go farther? A step past the endpoint makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. The score formula above no longer applies.
+Why not go farther? A step past the endpoint makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. So past zero, the change in score is no longer
+ $\frac{14}{3}\varepsilon^{2}-\lambda\varepsilon$.
 
 **Next question.** Once you account for that change in the penalty, can a negative slope beat $b=0$?

@@ -1,0 +1,80 @@
+---
+title: "When does an L1 penalty make the slope zero?"
+author: "Kaushik Sinha"
+date: 2026-12-25
+description: "Why the fitted slope stays at zero once the L1 penalty is large enough, and why a negative slope cannot beat it in this example."
+categories: [numerical-algorithms]
+---
+
+In the [previous note](../2026-12-22-l1-slope-shrinkage/index.qmd), we found the best slope **among nonnegative slopes**. It shrank toward zero as we raised the penalty weight, reached zero at $\lambda=20$, and stayed there for larger weights. But could a negative slope beat zero?
+
+## A negative slope costs more than zero
+
+The best slope without a penalty is $b^*=15/7$. A negative slope is farther from $15/7$ than zero is, so it has more squared error even after refitting the intercept. It can't make up for that with a smaller penalty: zero pays nothing, and a negative slope pays $\lambda|b|$. So no negative slope beats zero, for any $\lambda\ge 0$.
+
+## Shrink the slope, but stop at zero
+
+Now we can write the result without restricting the slope in advance:
+
+$$
+b_{\mathrm{fit}}=\max\!\left(0,\frac{15}{7}-\frac{3\lambda}{28}\right).
+$$
+
+For example, at $\lambda=14$ the fitted slope has dropped from $15/7$ to $9/14$. At $\lambda=20$ it reaches zero. At $\lambda=21$ it stays there. The penalty can make the slope **exactly** zero, not just small.
+
+The worked check below compares slopes on both sides directly with zero. At $\lambda=20$, even a tiny positive slope costs more than zero: the penalty cancels the linear part of the squared-error change, but the quadratic cost remains.
+
+<details>
+<summary>Work through the algebra</summary>
+
+Let $F_\lambda(b)=\operatorname{SSE}(b)+\lambda|b|$, where the intercept is refitted at each slope. Write $b=b^*-\epsilon$, with $b^*=15/7$. The change in score **from the unrestricted fit** is
+
+$$
+\Delta(\epsilon)=F_\lambda(b^*-\epsilon)-F_\lambda(b^*)
+=\frac{14}{3}\epsilon^2+\lambda|b^*-\epsilon|-\lambda b^*.
+$$
+
+At zero slope, $\epsilon=b^*$, so
+
+$$
+\Delta(b^*)=\frac{14}{3}(b^*)^2-\lambda b^*.
+$$
+
+To compare a trial slope with **zero**, subtract $\Delta(b^*)$. Both changes start at the unrestricted fit, so subtracting them gives $F_\lambda(b)-F_\lambda(0)$. Don't reuse the trial step $\epsilon$ for the zero-slope calculation: the two slopes have different step sizes.
+
+**Negative slope: $\epsilon>b^*$.** The absolute value is $\epsilon-b^*$. Subtracting the score change at zero gives
+
+$$
+\begin{aligned}
+\Delta(\epsilon)-\Delta(b^*)
+&=\frac{14}{3}\bigl(\epsilon^2-(b^*)^2\bigr)
+  +\lambda(\epsilon-b^*)\\
+&=(\epsilon-b^*)
+  \left[\frac{14}{3}(\epsilon+b^*)+\lambda\right]>0.
+\end{aligned}
+$$
+
+Both factors are positive for $\lambda\ge 0$. The penalty adds to the cost of going past zero when $\lambda>0$; even without it, the squared error is higher.
+
+**Positive slope: $\epsilon<b^*$.** Now the absolute value is $b^*-\epsilon$, so $\Delta(\epsilon)=\frac{14}{3}\epsilon^2-\lambda\epsilon$. Subtracting the same zero-slope baseline gives
+
+$$
+\begin{aligned}
+\Delta(\epsilon)-\Delta(b^*)
+&=\frac{14}{3}\bigl(\epsilon^2-(b^*)^2\bigr)
+  -\lambda(\epsilon-b^*)\\
+&=(\epsilon-b^*)
+  \left[\frac{14}{3}(\epsilon+b^*)-\lambda\right]\\
+&=-b\left[\frac{14}{3}(2b^*-b)-\lambda\right].
+\end{aligned}
+$$
+
+In that last line, $\epsilon=b^*-b$ was substituted **in both places**. At $\lambda=20$, the term $\frac{14}{3}(2b^*)=20$ cancels the penalty constant, leaving
+
+$$
+-b\left[-\frac{14}{3}b\right]=\frac{14}{3}b^2>0.
+$$
+
+</details>
+
+**Next question.** Suppose the unrestricted slope were $-15/7$ instead, with the same squared-error cost for moving away from it. As you raise $\lambda$, which direction would the fitted slope move, and where would it stop? This is the other half of **soft thresholding**.

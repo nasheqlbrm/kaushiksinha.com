@@ -115,3 +115,5 @@ Why not go farther? A step $\varepsilon$ past the endpoint $\frac{15}{7}$ makes 
  $\frac{14}{3}\varepsilon^{2}-\lambda\varepsilon$.
 
 **Next question.** Once you account for that change in the penalty, can a negative slope beat $b=0$?
+
+**Next:** [When does an L1 penalty make the slope zero?](../2026-12-25-l1-zero-slope/index.qmd)

@@ -75,7 +75,9 @@ $$
 
 The intercept is refitted for each $b$. The subscript tells us which penalty weight we're using; we keep it fixed when comparing two slopes.
 
-Consider trial slope $b = b^{\ast}-\varepsilon$ with step satisfying $0\le\varepsilon\le b^*$. At one end, $\varepsilon=0$ leaves the slope at the unrestricted fit. At the other, $\varepsilon=b^*$ sets the slope to zero. Throughout this interval, the new slope is nonnegative, so $|b^*-\varepsilon|=b^*-\varepsilon$, even at zero. Subtract the old penalized score from the new one:
+Moving away from $b^*$ in either direction increases squared error. The penalty is what makes the two directions different: moving up also increases the penalty, while moving down toward zero saves some penalty. So we can rule out slopes above $b^*$ right away. To find the best **nonnegative** slope, we only need to look between $b^*$ and zero.
+
+Write the trial slope as $b=b^*-\varepsilon$, with $0\le\varepsilon\le b^*$. At one end, $\varepsilon=0$ leaves the slope at the unrestricted fit. At the other, $\varepsilon=b^*$ sets the slope to zero. Throughout this interval, $|b^*-\varepsilon|=b^*-\varepsilon$, even at zero. Subtract the old penalized score from the new one:
 
 $$
 \begin{aligned}
@@ -89,7 +91,7 @@ F_\lambda(b^*-\varepsilon)-F_\lambda(b^*)
 \end{aligned}
 $$
 
-The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step $\varepsilon$ smaller than both $\frac{3}{14}\lambda$ and $b^*$ we have $F_\lambda(b^*-\varepsilon) \lt F_\lambda(b^*)$. So staying at $b^*$ isn't best.
+The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, if the step $\varepsilon$ is positive and smaller than both $\frac{3}{14}\lambda$ and $b^*$, then $F_\lambda(b^*-\varepsilon) \lt F_\lambda(b^*)$. So staying at $b^*$ isn't best.
 
 ## How far does it move toward zero?
 
@@ -101,12 +103,13 @@ $$
 \varepsilon=\tfrac{3}{28}\lambda.
 $$
 
-The derivative,$\frac{28}{3}(\varepsilon -\frac{3}{28}\lambda)$, is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. 
+The derivative $\frac{28}{3}(\varepsilon-\frac{3}{28}\lambda)$ is negative before $\varepsilon=\frac{3}{28}\lambda$ and positive after it. If the zero-derivative step $\varepsilon=\frac{3}{28}\lambda$ lies strictly between the endpoints of $0\le\varepsilon\le b^*$, the score falls until that step and rises after it.
 
-What is the penalty value to impose  so that the best step lands us at zero slope? To get to zero slope $b = b^{\ast}-\varepsilon = 0$ or $\varepsilon = b^{\ast}$. Plug $\varepsilon=\frac{15}{7}$ into the equation $\varepsilon = \frac{3}{28}\lambda$ to get $\lambda=20$.  
+At what penalty weight does the best step first reach zero slope? Zero slope means $\varepsilon=b^*=\frac{15}{7}$. Plugging that into $\varepsilon=\frac{3}{28}\lambda$ gives $\lambda=20$. For $0<\lambda<20$, the best step is smaller than $b^*$, so the slope is still positive.
 
+Now try $\lambda=21$. The derivative is still $\frac{28}{3}\varepsilon-21$ on the same interval. As $\varepsilon$ increases from zero, $\frac{28}{3}\varepsilon-21$ gets larger  but even at $\varepsilon=b^*$ its value from within the interval is $20-21=-1$. So the score keeps falling all the way to zero slope. The same argument works for any $\lambda>20$: the value of the derivative at the endpoint $b^{\ast}$ is $20-\lambda<0$.
 
-Hence for $0<\lambda<20$, the best step remains smaller than $b^*$ and the best slope is still positive.
+Increasing $\lambda$ past $20$ moves the point where the derivative would be zero outside the interval $[0,b^{\ast}]$. It does **not** change which formula applies within the interval. The best step is then the endpoint, giving the best slope **among nonnegative slopes**: $b=0$.
 
 Why not go farther? A step $\varepsilon$ past the endpoint $\frac{15}{7}$ makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. So past zero, the change in score is no longer
  $\frac{14}{3}\varepsilon^{2}-\lambda\varepsilon$.

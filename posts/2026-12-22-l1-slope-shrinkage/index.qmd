@@ -89,7 +89,7 @@ F_\lambda(b^*-\varepsilon)-F_\lambda(b^*)
 \end{aligned}
 $$
 
-The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step $\varepsilon$ smaller than both $\frac{3}{14}\lambda$ and $b^*$ lowers the total score. So staying at $b^*$ isn't best.
+The SSE cost is **quadratic** in the step, but the penalty savings are **linear**. For any $\lambda>0$, a positive step $\varepsilon$ smaller than both $\frac{3}{14}\lambda$ and $b^*$ we have $F_\lambda(b^*-\varepsilon) \lt F_\lambda(b^*)$. So staying at $b^*$ isn't best.
 
 ## How far does it move toward zero?
 
@@ -101,11 +101,14 @@ $$
 \varepsilon=\tfrac{3}{28}\lambda.
 $$
 
-The derivative is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. For $0<\lambda<20$, the score falls until $\varepsilon=3\lambda/28$ and rises after it, within the interval $0\le\varepsilon\le b^*$. That step is smaller than $b^*$, so the best slope is still positive.
+The derivative,$\frac{28}{3}(\varepsilon -\frac{3}{28}\lambda)$, is negative for $\varepsilon \lt \frac{3}{28}\lambda$ and positive for $\varepsilon \gt \frac{3}{28}\lambda$. 
 
-At $\lambda=\frac{28}{3}\times\frac{15}{7}=20$, that point is exactly $\varepsilon=b^*$, so the best step lands at zero slope. For $\lambda>20$, the derivative, $\frac{28}{3}\varepsilon-\lambda$, stays negative for a step size $\varepsilon$ increasing from $0$ and then going  all the way to the endpoint $b^*$. So a slope of zero is still the best **among nonnegative slopes**.
+What is the penalty value to impose  so that the best step lands us at zero slope? To get to zero slope $b = b^{\ast}-\varepsilon = 0$ or $\varepsilon = b^{\ast}$. Plug $\varepsilon=\frac{15}{7}$ into the equation $\varepsilon = \frac{3}{28}\lambda$ to get $\lambda=20$.  
 
-Why not go farther? A step past the endpoint makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. So past zero, the change in score is no longer
+
+Hence for $0<\lambda<20$, the best step remains smaller than $b^*$ and the best slope is still positive.
+
+Why not go farther? A step $\varepsilon$ past the endpoint $\frac{15}{7}$ makes the slope negative. There, $|b^*-\varepsilon|=\varepsilon-b^*$, so taking a bigger step increases the penalty instead of reducing it. So past zero, the change in score is no longer
  $\frac{14}{3}\varepsilon^{2}-\lambda\varepsilon$.
 
 **Next question.** Once you account for that change in the penalty, can a negative slope beat $b=0$?

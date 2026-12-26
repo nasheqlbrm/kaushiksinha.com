@@ -1,0 +1,50 @@
+---
+title: "Soft thresholding: shrink the slope without crossing zero"
+author: "Kaushik Sinha"
+date: 2026-12-26
+description: "How soft thresholding shrinks a slope of either sign, and why tying the unpenalized fit is not enough to make zero optimal."
+categories: [numerical-algorithms]
+---
+
+The [previous note](../2026-12-25-l1-zero-slope/index.qmd) ended with a question: what if the best slope without a penalty were $b^*=-15/7$ instead of $15/7$, but the squared-error cost of moving stayed the same?
+
+## Shrink the size, keep the sign
+
+Let $\epsilon$ be the distance we move from $b^*$ toward zero. As in the previous note, this move adds $\frac{14}{3}\epsilon^2$ to the sum of squared errors after refitting the intercept. The L1 penalty depends only on the slope's size, so flipping the sign flips the direction of the move, not how far the slope moves. As $\lambda$ increases, the fitted slope rises from $-15/7$ toward zero. It reaches zero at the same cutoff, $\lambda=20$, and stays there.
+
+Going past zero can't help: the squared error keeps rising, and the penalty starts rising again.
+
+This is **soft thresholding**: subtract from the size, stop at zero, and put the original sign back.
+
+$$
+b_{\mathrm{fit}}
+= \operatorname{sign}(b^*)\max\!\left(0, |b^*|-\frac{3\lambda}{28}\right).
+$$
+
+For another example, take $b^*=-3/2$ and keep the same squared-error cost. At $\lambda=7$, the slope's size drops by $3\lambda/28=3/4$, so the fitted slope is $-3/4$.
+
+The $3/28$ comes from the squared-error cost. If moving away from the unrestricted fit costs more, the same penalty weight moves the slope less.
+
+## A tie at zero doesn't make zero the winner
+
+For a separate example with easier numbers, keep the starting slope at $-3/2$ but let a move of $\epsilon$ add $2\epsilon^2$ to the squared error instead. Set $\lambda=3$. Going all the way to zero adds $4.5$ in squared error and saves $4.5$ in penalty. Staying put and going all the way to zero tie.
+
+Before opening the calculation, predict: does moving halfway cost more or less than either endpoint?
+
+<details>
+<summary>Compare the three slopes</summary>
+
+For a move that stops at or before zero, the total score changes by
+$2\epsilon^2-3\epsilon$. A lower score is better.
+
+| Move | Slope | Added squared error | Penalty saved | Score change |
+|---|---:|---:|---:|---:|
+| Stay put | $-3/2$ | $0$ | $0$ | $0$ |
+| Go halfway | $-3/4$ | $9/8$ | $9/4$ | $-9/8$ |
+| Go all the way | $0$ | $9/2$ | $9/2$ | $0$ |
+
+Halfway beats both endpoints. So zero isn't the best slope yet.
+
+</details>
+
+**Next question.** Instead of comparing zero with the original slope, what happens if we compare zero with a slope a tiny step from zero toward the original slope?

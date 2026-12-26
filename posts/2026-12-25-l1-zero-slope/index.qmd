@@ -77,4 +77,4 @@ $$
 
 </details>
 
-**Next question.** Suppose the unrestricted slope were $-15/7$ instead, with the same squared-error cost for moving away from it. As you raise $\lambda$, which direction would the fitted slope move, and where would it stop? This is the other half of **soft thresholding**.
+**Next question.** Suppose the unrestricted slope were $-15/7$ instead, with the same squared-error cost for moving away from it. As you raise $\lambda$, which direction would the fitted slope move, and where would it stop? The [follow-up on soft thresholding](../2026-12-26-l1-soft-thresholding/index.qmd) works through this case.

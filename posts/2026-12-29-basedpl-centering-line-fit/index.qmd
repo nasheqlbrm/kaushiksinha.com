@@ -1,0 +1,77 @@
+---
+title: "How centering gives the least-squares line in BasedPL"
+author: "Kaushik Sinha"
+date: 2026-12-29
+description: "Pin the line at the mean point, derive the slope formula from the normal equations, and see where the quadratic cost in L1 slope shrinkage comes from."
+categories: [basedpl, numerical-algorithms]
+---
+
+This is a companion to [Fitting a line in BasedPL](../2026-12-19-basedpl-line-fitting/index.qmd). That note gave two conditions for a best fit: the residuals sum to zero, and so do the residuals weighted by $x$. How do those conditions turn into a formula you can run?
+
+For $x=[0,1,2]$ and $y=[1,2,5]$, the unrestricted least-squares line has intercept $a^*=2/3$ and slope $b^*=2$. Here’s why that candidate really is the best line, before we work through how to compute it.
+
+**Why is it the best line?** Change the intercept by $u$ and the slope by $v$. The normal equations cancel the cross term, so the sum of squared errors increases by exactly $\sum_i(u+vx_i)^2$. To leave the error unchanged, every square must be zero. Here the terms at $x=0$ and $x=1$ force $u=0$ and then $v=0$. More generally, any two distinct $x$ values suffice. So the candidate is the unique global minimum.
+
+<details>
+<summary>See the cross term cancel</summary>
+
+Let $r_i=y_i-a^*-b^*x_i$. The change in squared error is
+
+$$
+\begin{aligned}
+\sum_i\big[(r_i-u-vx_i)^2-r_i^2\big]
+&= \sum_i(u+vx_i)^2-2u\sum_i r_i-2v\sum_i x_i r_i\\
+&= \sum_i(u+vx_i)^2.
+\end{aligned}
+$$
+
+</details>
+
+## Compute the fit in BasedPL
+
+The first normal equation pins the line at the mean point $(\frac{0+1+2}{3},\frac{1+2+5}{3})=(1,8/3)$, but still lets it tilt. A line of slope $b$ through that point predicts $8/3-b$, $8/3$, and $8/3+b$ at $x=0,1,2$. Why? With a slope of $b$, if you start at $(1,8/3)$ and move one unit left, what’s the prediction at $x = 0$? Centering means measuring from that mean point instead of from the origin.
+
+<details>
+<summary>Derive the slope formula used in the code</summary>
+
+Because the residuals sum to zero, the mean prediction equals the mean observation: $a+b\bar{x}=\bar{y}$. So for any slope $b$, choosing $a=\bar{y}-b\bar{x}$ gives the residual
+
+$$
+r_i=(y_i-\bar{y})-b(x_i-\bar{x}).
+$$
+
+At the best fit, we can use $x_i-\bar{x}$ in place of $x_i$ as the weights: $\sum_i (x_i-\bar{x})r_i=\sum_i x_i r_i-\bar{x}\sum_i r_i=0$ by the two normal equations. Plug in the residual and collect the terms with $b$:
+
+$$
+0=\underbrace{\sum_i (x_i-\bar{x})(y_i-\bar{y})}_{\text{cross sum}}
+-b\underbrace{\sum_i (x_i-\bar{x})^2}_{\text{squared }x\text{ sum}}.
+$$
+
+That's why the code divides `cross_sum` by `x_square_sum`. Here the centered vectors are $(-1,0,1)$ and $(-5/3,-2/3,7/3)$, so the sums are $4$ and $2$. The slope is $4/2=2$, and the intercept is $8/3-2\cdot1=2/3$.
+
+</details>
+
+Save this as `line_fit.bpl` and run `uvx --from basedpl==0.1.100 bpl line_fit.bpl`. It prints the intercept, then the slope.
+
+```bpl
+x ← 0 1 2
+observations ← 1 2 5
+mean ← +/÷≢
+mean_x ← mean x
+mean_y ← mean observations
+centered_x ← x - mean_x
+centered_y ← observations - mean_y
+cross_sum ← +/(centered_x × centered_y)
+x_square_sum ← +/(centered_x × centered_x)
+slope ← cross_sum ÷ x_square_sum
+intercept ← mean_y - slope × mean_x
+intercept
+slope
+```
+
+
+## Why a slope change has a quadratic cost
+
+Refitting the intercept keeps the line pinned at the mean point. If you change the slope by $v$, the prediction at $x_i$ changes by $v(x_i-\bar{x})$. Starting from the best fit, the cross term cancels as above, so the added squared error is $v^2\sum_i(x_i-\bar{x})^2$.
+
+For $x=[0,2,3]$, the sum of squared distances from the mean is $(-5/3)^2+(1/3)^2+(4/3)^2=14/3$. That’s where the coefficient in [the L1 slope-shrinkage note](../2026-12-22-l1-slope-shrinkage/index.qmd#lower-the-slope-then-refit-the-intercept) comes from.

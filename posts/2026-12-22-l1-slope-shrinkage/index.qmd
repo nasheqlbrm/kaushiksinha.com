@@ -32,7 +32,7 @@ $$
 \end{aligned}
 $$
 
-The last two terms vanish because $\sum_i r_i x_i=0$ and $\sum_i r_i=0$ at the unrestricted fit. Those are [the two residual conditions from the first note](../2026-12-19-basedpl-line-fitting/index.qmd#residual-conditions).
+The last two terms vanish because $\sum_i r_i x_i=0$ and $\sum_i r_i=0$ at the unrestricted fit. Those are [the two residual conditions from the first note](../2026-12-19-basedpl-line-fitting/index.qmd#residual-conditions). For a second way to see where the $14/3$ comes from, see [how the fitted line pivots around the mean point](../2026-12-29-basedpl-centering-line-fit/index.qmd#why-a-slope-change-has-a-quadratic-cost).
 
 <details>
 <summary>Work through the expansion line by line</summary>
